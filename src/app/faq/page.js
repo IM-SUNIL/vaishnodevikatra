@@ -161,7 +161,7 @@ export default function FAQPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       {/* 1. Hero Section */}
-      <section className="relative h-[30vh] md:h-[40vh] w-full flex items-center overflow-hidden bg-stone-900">
+      <section className="relative w-full flex items-center overflow-hidden bg-stone-900 py-8 md:min-h-[40svh] md:py-12">
         <div className="absolute inset-0 z-0">
           <Image
             src="/vaishnodevi_hero_bg.png"

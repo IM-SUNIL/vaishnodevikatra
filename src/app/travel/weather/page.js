@@ -1,9 +1,14 @@
 import Link from "next/link";
+import { getWeather } from "./weather.mjs";
+
+const title = "Vaishno Devi Weather Today & Temperature | Katra, Bhawan";
+const description = "Check Vaishno Devi ka mausam, Katra temperature today, and a 3-day forecast for Katra and Bhawan. See snowfall months and the best time to visit Vaishno Devi.";
+const canonical = "https://vaishnodevikatra.in/travel/weather";
 
 export const metadata = {
-  title: "Vaishno Devi Ka Mausam & Katra Weather — Temperature Guide 2025",
-  description:
-    "Check Vaishno Devi ka mausam (weather) and Katra temperature today. Complete seasonal guide: vaishno devi ka temperature, katra weather, best time to visit vaishno devi, snowfall months, and monthly temperature table from Katra to Bhawan altitude.",
+  title: { absolute: title },
+  description,
+  alternates: { canonical },
   keywords: [
     "vaishno devi weather", "weather vaishno devi", "vaishno devi temperature",
     "vaishno devi ka temperature", "vaishno devi ka mausam", "katra weather",
@@ -12,11 +17,28 @@ export const metadata = {
     "katra ka mausam", "vaishno devi mausam", "katra temperature",
   ],
   openGraph: {
-    title: "Vaishno Devi Ka Mausam & Katra Weather Guide",
-    description: "Vaishno Devi weather, katra mausam, temperature, best time to visit — complete seasonal guide.",
+    title,
+    description,
+    url: canonical,
+    locale: "en_IN",
     type: "article",
   },
+  twitter: { card: "summary", title, description },
 };
+
+export const revalidate = 1800;
+
+const updatedAtFormat = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Asia/Kolkata",
+});
+const forecastDateFormat = new Intl.DateTimeFormat("en-IN", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 
 const seasons = [
   {
@@ -25,7 +47,7 @@ const seasons = [
     emoji: "🌸",
     rating: 5,
     tag: "Best Season",
-    tagColor: "bg-saffron-500 text-white",
+    tagColor: "bg-saffron-700 text-white",
     accent: "border-saffron-300 bg-saffron-50/30",
     katTemp: "12°C – 28°C",
     bhawanTemp: "5°C – 18°C",
@@ -34,7 +56,7 @@ const seasons = [
       "Pleasant cool weather ideal for the 12 km trek",
       "Flowers bloom along the trail — Trikuta mountain is stunning",
       "Navratri (March/April) brings massive pilgrim surge",
-      "Snow melts at higher altitudes — trail fully open",
+      "Snow typically melts at higher altitudes — check official trail updates before you go",
     ],
     warnings: ["Navratri brings extreme crowds — book accommodation weeks in advance"],
   },
@@ -67,7 +89,7 @@ const seasons = [
     emoji: "🍂",
     rating: 5,
     tag: "Best Season",
-    tagColor: "bg-saffron-500 text-white",
+    tagColor: "bg-saffron-700 text-white",
     accent: "border-crimson-300 bg-crimson-50/20",
     katTemp: "15°C – 30°C",
     bhawanTemp: "5°C – 15°C",
@@ -97,7 +119,7 @@ const seasons = [
     highlights: [
       "Lowest crowds — minimal wait times for Darshan",
       "Snow-covered trail offers a rare, divine experience",
-      "Helicopter services may be the only option to upper sections",
+      "Check official updates if you plan to use helicopter services",
       "Budget accommodation easily available",
     ],
     warnings: [
@@ -136,38 +158,81 @@ function StarRating({ count }) {
   );
 }
 
-export default function WeatherPage() {
+function LocationWeather({ name, label, weather }) {
+  return (
+    <article className="rounded-3xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
+      <h3 className="text-xl font-bold font-display text-stone-900">{name}</h3>
+      <p className="text-sm text-stone-600">{label}</p>
+      {weather ? (
+        <>
+          <p className="mt-4 text-3xl font-bold text-stone-900">{weather.temperature}°C</p>
+          <p className="mt-1 text-sm text-stone-700">{weather.summary} · Feels like {weather.feelsLike}°C</p>
+          <p className="mt-2 text-xs text-stone-600">
+            Conditions updated <time dateTime={weather.updatedAt}>{updatedAtFormat.format(new Date(weather.updatedAt))} IST</time>
+          </p>
+          <h4 className="mt-5 text-sm font-semibold text-stone-900">3-day forecast</h4>
+          <ul className="mt-2 divide-y divide-stone-100">
+            {weather.forecastDays.map(({ date, summary, high, low }) => (
+              <li key={date} className="flex items-center justify-between gap-3 py-2 text-sm text-stone-700">
+                <div>
+                  <time dateTime={date} className="font-semibold text-stone-900">{forecastDateFormat.format(new Date(date))}</time>
+                  <p>{summary}</p>
+                </div>
+                <p className="shrink-0 text-right">{high}°C high<br />{low}°C low</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="mt-4 rounded-xl bg-stone-50 p-3 text-sm text-stone-700">
+          Current conditions and forecast are temporarily unavailable. See the seasonal guide below.
+        </p>
+      )}
+    </article>
+  );
+}
+
+export default async function WeatherPage() {
+  const locations = await getWeather();
+
   return (
     <div className="flex flex-col w-full min-h-screen bg-cream-50 animate-fade-in-up">
-      {/* Hero */}
-      <section className="relative bg-stone-900 overflow-hidden">
-        <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-saffron-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-56 h-56 rounded-full bg-crimson-700/15 blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <span className="inline-block text-xs font-bold text-saffron-400 tracking-widest uppercase bg-saffron-950/50 px-4 py-1.5 rounded-full mb-4">
-            Travel Info
-          </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
-            Weather & Best Time to Visit
-          </h1>
-          <p className="mt-4 text-stone-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            Know the climate at Katra and Bhawan altitude for every season — so you can plan the perfect Yatra.
+      <header className="mx-auto w-full max-w-7xl px-4 pt-5 pb-5 sm:px-6 sm:pt-8 sm:pb-7 lg:px-8">
+        <nav aria-label="Breadcrumb" className="text-xs font-medium text-stone-600">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <li><Link href="/" className="transition-colors hover:text-saffron-800">Home</Link></li>
+            <li aria-hidden="true" className="text-stone-400">/</li>
+            <li>Travel Info</li>
+            <li aria-hidden="true" className="text-stone-400">/</li>
+            <li aria-current="page" className="font-semibold text-stone-800">Weather Guide</li>
+          </ol>
+        </nav>
+        <div aria-hidden="true" className="mt-4 h-px w-10 bg-saffron-600 sm:mt-5 sm:w-12" />
+        <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-stone-900 font-display sm:text-4xl lg:text-5xl">
+          Vaishno Devi Weather Today
+        </h1>
+        <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-stone-700 sm:text-base">
+          Check the temperature and 3-day forecast for Katra and Bhawan. Use the seasonal guide to find the best time to visit Vaishno Devi.
+        </p>
+      </header>
+
+      <div className="mx-auto w-full max-w-7xl space-y-14 px-4 pb-14 sm:px-6 lg:px-8">
+        <section aria-labelledby="current-weather" className="space-y-3 sm:space-y-4">
+          <div className="space-y-1">
+            <h2 id="current-weather" className="text-lg font-bold leading-snug text-stone-900 sm:text-xl">
+              Katra and Bhawan Temperature Today
+            </h2>
+            <p className="text-sm text-stone-600">Vaishno Devi ka mausam, with separate conditions for the base town and the shrine.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {locations.map((location) => <LocationWeather key={location.name} {...location} />)}
+          </div>
+          <p className="text-sm leading-relaxed text-stone-600">
+            Weather data from <a className="font-semibold text-saffron-800 underline" href="https://www.weatherapi.com/">WeatherAPI.com</a>.
+            Mountain conditions can vary along the trek. For track, helicopter and ropeway updates, check the{" "}
+            <a className="font-semibold text-saffron-800 underline" href="https://www.maavaishnodevi.org/">official Shrine Board advisories</a>.
           </p>
-        </div>
-      </section>
-
-      {/* Breadcrumb */}
-      <div className="bg-cream-100/50 border-b border-stone-200/50 py-3 text-xs font-semibold text-stone-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
-          <Link href="/" className="hover:text-saffron-600 transition-colors">Home</Link>
-          <span className="text-stone-400">/</span>
-          <span className="text-stone-500">Travel Info</span>
-          <span className="text-stone-400">/</span>
-          <span className="text-stone-800">Weather Guide</span>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full space-y-14">
+        </section>
 
         {/* Altitude notice */}
         <div className="bg-saffron-50 border border-saffron-200 rounded-2xl px-6 py-4 flex gap-3 items-start">
@@ -184,7 +249,7 @@ export default function WeatherPage() {
         <div className="space-y-6">
           <div className="text-center">
             <span className="text-xs font-bold text-saffron-600 tracking-widest uppercase bg-saffron-50 px-3.5 py-1.5 rounded-full">
-              Seasonal Breakdown
+              Weather &amp; Best Time to Visit
             </span>
             <h2 className="text-2xl md:text-3xl font-bold font-display text-stone-900 mt-3">
               Season-by-Season Guide
@@ -290,7 +355,7 @@ export default function WeatherPage() {
             <strong className="text-saffron-400">March–May</strong> and <strong className="text-saffron-400">September–November</strong> offer the most comfortable trekking conditions. If you want lowest crowds, visit in <strong className="text-gold-400">January or February</strong>.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Link href="/travel/packing-guide" className="inline-block px-6 py-2.5 bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-bold rounded-full shadow-md transition-all duration-300">
+            <Link href="/travel/packing-guide" className="inline-block px-6 py-2.5 bg-saffron-700 hover:bg-saffron-800 text-white text-xs font-bold rounded-full shadow-md transition-all duration-300">
               🎒 Packing Guide →
             </Link>
             <Link href="/travel/how-to-reach" className="inline-block px-6 py-2.5 bg-white/10 border border-white/20 hover:bg-white/20 text-white text-xs font-bold rounded-full transition-all duration-300">

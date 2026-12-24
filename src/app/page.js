@@ -11,7 +11,8 @@ import path from "path";
 export const metadata = {
   title: "Vaishno Devi Yatra Guide — Katra, Mausam, Height, Trek Distance & Parchi",
   description:
-    "Shri Mata Vaishno Devi Yatra complete guide. Vaishno Devi ki chadhai 12 km, height 5200 ft (1584 m) from sea level. Check Katra ka mausam, get yatra parchi (RFID), helicopter booking, train, room booking, trek route. Mandir location: Katra, Reasi, J&K.",
+    "Independent Shri Mata Vaishno Devi Yatra guide for Katra, Reasi, J&K. Find Katra ka mausam, yatra parchi (RFID), the mandir trek route, chadhai distance and Bhawan height, plus train travel, room booking and helicopter booking guides.",
+  alternates: { canonical: "https://vaishnodevikatra.in/" },
   keywords: [
     "vaishno devi", "vaishno", "mata vaishno devi", "man vaishno devi", "vaishno mata",
     "vaishno devi yatra", "vaishno devi ki chadhai kitne kilometre hai",
@@ -214,30 +215,33 @@ export default function Home() {
     <div className="flex flex-col w-full min-h-screen bg-cream-50 animate-fade-in-up">
       {/* 1. Dynamic Hero Image Slider Section */}
       <HeroSlider images={sliderImages}>
-        <div className="space-y-6">
-          <span className="inline-block bg-crimson-800 text-yellow-300 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-md border border-crimson-600/30 shadow-md">
+        <div className="space-y-3 md:space-y-6">
+          <span lang="hi" className="inline-block bg-crimson-800 text-yellow-300 text-xs font-bold leading-relaxed md:tracking-widest px-4 py-1.5 rounded-md border border-crimson-600/30 shadow-md">
             जय माता दी
           </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-display text-white drop-shadow-md leading-tight">
+          <h1 className="text-3xl md:text-6xl font-extrabold tracking-tight font-display text-white drop-shadow-md leading-tight">
             Shri Mata Vaishno Devi Shrine Help Guide
           </h1>
-          <p className="max-w-2xl text-sm md:text-base text-stone-200 leading-relaxed drop-shadow-sm font-medium font-sans">
+          <p className="text-sm leading-relaxed text-stone-100 md:hidden">
+            Plan your Vaishno Devi Yatra from Katra. Find the trek route, yatra parchi details and official booking guides.
+          </p>
+          <p className="hidden max-w-2xl text-base text-stone-200 leading-relaxed drop-shadow-sm font-medium font-sans md:block">
             The journey to the Holy Shrine of Mata Vaishno Devi is an enchanting journey of the places where Mata Vaishnavi had spent some time while observing various spiritual disciplines and penances. The culmination of this journey is at the Holy Cave where She merged Her Human form with the astral form of Her creators, the three Supreme Energies.
           </p>
 
           {/* Call to Actions */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
-            <Link
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-2 md:gap-4 md:pt-4">
+            <a
               href="#guides"
-              className="px-8 py-3.5 bg-gradient-saffron hover:bg-gradient-gold text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-center"
+              className="inline-flex min-h-11 items-center justify-center px-4 py-2.5 md:px-8 md:py-3.5 bg-amber-300 max-md:hover:bg-amber-200 md:bg-[linear-gradient(135deg,var(--color-saffron-700),var(--color-crimson-700))] md:hover:bg-[linear-gradient(135deg,var(--color-saffron-800),var(--color-gold-700))] text-stone-950 md:text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Explore Yatra Guides
-            </Link>
+            </a>
             <a
               href="https://www.maavaishnodevi.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white text-sm font-bold rounded-full backdrop-blur-md shadow-xs hover:shadow-md transition-all duration-300 text-center"
+              className="inline-flex min-h-11 items-center justify-center px-4 py-2.5 md:px-8 md:py-3.5 bg-stone-950/50 hover:bg-white/20 md:bg-white/10 border border-white/45 md:border-white/30 text-white text-sm font-bold rounded-full backdrop-blur-md shadow-xs hover:shadow-md transition-all duration-300 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Book on Official Shrine Board Website &rarr;
             </a>
@@ -245,18 +249,18 @@ export default function Home() {
         </div>
       </HeroSlider>
 
-      {/* 2. Live Alerts / Notice Block */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 flex flex-col gap-4">
+      {/* 2. Yatra Updates */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:w-auto md:-mt-10 relative z-20 flex flex-col gap-4">
         <Link href="/blogs/yatra-resume" className="block w-full cursor-pointer hover:opacity-95 transition-opacity">
-          <NoticeBox type="success" title="🟢 LATEST NEWS: Mata Vaishno Devi Yatra Resumed">
-            The Yatra has officially resumed after temporary suspension due to bad weather. Click here to read full updates, current weather conditions, and travel guidelines for pilgrims.
+          <NoticeBox type="success" title="Mata Vaishno Devi Yatra Updates">
+            Find official Shrine Board updates on Yatra status, track conditions and transport before you travel.
           </NoticeBox>
         </Link>
       </section>
 
       {/* 3. Quick Stats Bar */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white border border-stone-150 p-6 md:p-8 rounded-3xl shadow-xs">
+      <section className="py-6 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 bg-white border border-stone-150 p-4 md:p-8 rounded-3xl shadow-xs">
           <div className="text-center border-r border-stone-100 last:border-0">
             <span className="block text-3xl md:text-4xl font-extrabold text-saffron-600 font-display">12 km</span>
             <span className="text-xs md:text-sm font-bold text-stone-550 uppercase tracking-wider mt-1 block">Yatra Track Length</span>
@@ -295,7 +299,7 @@ export default function Home() {
             <p className="text-[10px] font-bold uppercase tracking-widest text-gold-600 mb-1">Katra ka Mausam / Weather</p>
             <p className="text-sm font-bold text-stone-900 mb-1">Best time: <span className="text-saffron-600">Mar–May &amp; Sep–Nov</span></p>
             <p className="text-xs text-stone-500 leading-relaxed">Katra temperature ranges from <strong>12°C–36°C</strong> (summer) to <strong>5°C–18°C</strong> (winter). Bhawan is 10–15°C colder. Best months: March–May &amp; September–November.</p>
-            <Link href="/travel/weather" className="text-[10px] font-bold text-saffron-600 hover:underline mt-2 block">Full Weather Guide →</Link>
+            <Link href="/travel/weather" className="text-[10px] font-bold text-saffron-600 hover:underline mt-2 block">Katra &amp; Bhawan Weather Today →</Link>
           </div>
           <div className="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs hover:border-saffron-300 transition-colors">
             <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-1">Yatra Parchi / RFID</p>
@@ -420,9 +424,9 @@ export default function Home() {
       </section>
 
       {/* 4. Service Guides Grid */}
-      <section id="guides" className="py-16 bg-white border-y border-stone-100">
+      <section id="guides" className="scroll-mt-4 py-8 md:py-16 bg-white border-y border-stone-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 md:mb-16">
             <span className="text-xs font-bold text-saffron-600 tracking-widest uppercase bg-saffron-50 px-3.5 py-1.5 rounded-full">
               GUIDANCE PORTAL SERVICES
             </span>
@@ -435,7 +439,7 @@ export default function Home() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
             {serviceCards.map((card, idx) => (
               <div
                 key={idx}
@@ -469,7 +473,7 @@ export default function Home() {
           </div>
 
           {/* View All Services Button */}
-          <div className="flex justify-center mt-12">
+          <div className="flex justify-center mt-6 md:mt-12">
             <Link
               href="/services"
               className="px-8 py-3.5 bg-gradient-saffron hover:bg-gradient-gold text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-center uppercase tracking-wider font-sans"
@@ -518,7 +522,7 @@ export default function Home() {
             {/* Do's */}
             <div className="bg-stone-950 p-8 rounded-3xl border border-stone-850/50 shadow-md">
               <h3 className="text-lg font-bold text-emerald-400 font-display flex items-center gap-2 mb-6">
-                <span className="text-2xl">✓</span> DO'S (Recommended Actions)
+                <span className="text-2xl">✓</span> DO&apos;S (Recommended Actions)
               </h3>
               <ul className="space-y-4 text-sm leading-relaxed text-stone-300">
                 <li className="flex items-start gap-3">
@@ -547,7 +551,7 @@ export default function Home() {
             {/* Don'ts */}
             <div className="bg-stone-950 p-8 rounded-3xl border border-stone-850/50 shadow-md">
               <h3 className="text-lg font-bold text-crimson-400 font-display flex items-center gap-2 mb-6">
-                <span className="text-2xl">✗</span> DON'TS (Strictly Banned)
+                <span className="text-2xl">✗</span> DON&apos;TS (Strictly Banned)
               </h3>
               <ul className="space-y-4 text-sm leading-relaxed text-stone-300">
                 <li className="flex items-start gap-3">

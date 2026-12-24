@@ -77,32 +77,32 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs font-semibold">
               <li>
-                <Link href="/guides/yatra-registration" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                <Link href="/services/yatra-registration" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-saffron-500"></span> RFID Card Registration
                 </Link>
               </li>
               <li>
-                <Link href="/guides/room-booking" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                <Link href="/services/room-booking" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-saffron-500"></span> Accommodation Guide
                 </Link>
               </li>
               <li>
-                <Link href="/guides/helicopter" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                <Link href="/services/helicopter" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-saffron-500"></span> Helicopter Reservation
                 </Link>
               </li>
               <li>
-                <Link href="/guides/ropeway" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                <Link href="/services/ropeway" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-saffron-500"></span> Bhawan-Bhairon Ropeway
                 </Link>
               </li>
               <li>
-                <Link href="/guides/battery-car" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                <Link href="/services/battery-car" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-saffron-500"></span> Battery Car System
                 </Link>
               </li>
               <li>
-                <Link href="/guides/donation" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                <Link href="/services/donation" className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-saffron-500"></span> Donation Guide
                 </Link>
               </li>

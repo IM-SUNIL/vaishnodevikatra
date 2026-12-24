@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ContactEmailForm from "@/components/ContactEmailForm";
 
 export const metadata = {
   title: "Contact Us - Shri Mata Vaishno Devi Yatra Guide Portal",
@@ -199,11 +200,11 @@ export default function ContactPage() {
         <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-saffron-500/10 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-crimson-700/15 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-20 text-center">
           <span className="inline-block text-xs font-bold text-saffron-400 tracking-widest uppercase bg-saffron-950/50 px-4 py-1.5 rounded-full mb-4">
             जय माता दी
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
             Contact Us
           </h1>
           <p className="mt-4 text-stone-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
@@ -314,7 +315,7 @@ export default function ContactPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
                 <p className="text-xs font-bold tracking-wide">
-                  For website feedback, corrections, or travel tips — we'd love to hear from you!
+                  For website feedback, corrections, or travel tips — we&apos;d love to hear from you!
                 </p>
               </div>
 
@@ -335,53 +336,54 @@ export default function ContactPage() {
                   </svg>
                   Send Us a Message
                 </h3>
-                <form
-                  action="mailto:contact@vaishnodevikatra.in"
-                  method="GET"
-                  encType="text/plain"
-                  className="space-y-3"
-                >
+                <ContactEmailForm address="contact@vaishnodevikatra.in">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1">
+                      <label htmlFor="contact-name" className="mb-1 block text-xs font-semibold text-stone-700">
                         Your Name
                       </label>
                       <input
                         type="text"
+                        id="contact-name"
                         name="name"
+                        autoComplete="name"
                         placeholder="Ramesh Kumar"
                         required
                         className="w-full border border-stone-200 bg-white rounded-xl px-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-saffron-400 focus:border-transparent transition"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1">
+                      <label htmlFor="contact-email" className="mb-1 block text-xs font-semibold text-stone-700">
                         Email Address
                       </label>
                       <input
                         type="email"
+                        id="contact-email"
                         name="email"
+                        autoComplete="email"
                         placeholder="you@example.com"
                         className="w-full border border-stone-200 bg-white rounded-xl px-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-saffron-400 focus:border-transparent transition"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1">
+                    <label htmlFor="contact-subject" className="mb-1 block text-xs font-semibold text-stone-700">
                       Subject
                     </label>
                     <input
                       type="text"
+                      id="contact-subject"
                       name="subject"
                       placeholder="Feedback / Suggestion / Correction"
                       className="w-full border border-stone-200 bg-white rounded-xl px-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-saffron-400 focus:border-transparent transition"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1">
+                    <label htmlFor="contact-message" className="mb-1 block text-xs font-semibold text-stone-700">
                       Message
                     </label>
                     <textarea
+                      id="contact-message"
                       name="body"
                       rows={4}
                       placeholder="Write your message here…"
@@ -391,11 +393,11 @@ export default function ContactPage() {
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3 bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-bold uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                    className="min-h-11 w-full rounded-full bg-saffron-800 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-saffron-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-800"
                   >
-                    Send Message →
+                    Open email draft →
                   </button>
-                </form>
+                </ContactEmailForm>
               </div>
             </div>
           </div>

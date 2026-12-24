@@ -1,9 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 
+const title = "Vaishno Devi Yatra Updates | Track & Transport Status";
+const description = "Find official Shrine Board updates on Vaishno Devi Yatra status, track conditions, helicopter and battery car services, plus links to the Katra and Bhawan weather guide.";
+
 export const metadata = {
-  title: "Mata Vaishno Devi Yatra Resumed Today - Latest News & Updates",
-  description: "Mata Vaishno Devi Yatra has officially resumed today after weather clearance. Read the latest updates, Katra weather news, helicopter status, and guidelines for pilgrims.",
+  title,
+  description,
+  alternates: { canonical: "https://vaishnodevikatra.in/blogs/yatra-resume" },
   keywords: [
     "vaishno devi yatra update today",
     "mata vaishno devi yatra resume",
@@ -14,8 +18,8 @@ export const metadata = {
     "vaishno devi live update"
   ],
   openGraph: {
-    title: "Mata Vaishno Devi Yatra Resumes After Weather Clearance",
-    description: "Good news for pilgrims! The holy Yatra has resumed. Check current weather, battery car status, and helicopter updates here.",
+    title,
+    description,
     type: "article",
   },
 };
@@ -24,11 +28,11 @@ export default function YatraResumeBlog() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-cream-50 animate-fade-in-up">
       {/* Hero Section */}
-      <section className="relative bg-stone-900 overflow-hidden h-[40vh] md:h-[50vh] flex items-center">
+      <section className="relative bg-stone-900 overflow-hidden flex items-center py-8 md:min-h-[50svh] md:py-12">
         <div className="absolute inset-0 z-0">
           <Image
             src="/vaishnodevi_hero_bg.png"
-            alt="Mata Vaishno Devi Yatra Resumed"
+            alt=""
             fill
             priority
             className="object-cover opacity-40 mix-blend-overlay"
@@ -38,13 +42,13 @@ export default function YatraResumeBlog() {
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-block text-xs font-bold text-emerald-400 tracking-widest uppercase bg-emerald-950/50 border border-emerald-500/30 px-4 py-1.5 rounded-full mb-4">
-            Breaking News Alert
+            Pilgrim Information
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight mt-2">
-            Mata Vaishno Devi Yatra Resumed
+            Mata Vaishno Devi Yatra Updates
           </h1>
           <p className="mt-4 text-stone-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            The holy pilgrimage to the Bhawan has officially restarted following clearance from the weather department.
+            Where to check track conditions, transport services and Shrine Board advisories before your Yatra.
           </p>
         </div>
       </section>
@@ -56,7 +60,7 @@ export default function YatraResumeBlog() {
           <span className="text-stone-400">/</span>
           <span className="text-stone-800">News & Updates</span>
           <span className="text-stone-400">/</span>
-          <span className="text-stone-800 truncate">Yatra Resumed</span>
+          <span className="text-stone-800 truncate">Yatra Updates</span>
         </div>
       </div>
 
@@ -64,44 +68,34 @@ export default function YatraResumeBlog() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <article className="bg-white border border-stone-200/80 rounded-3xl p-6 md:p-10 shadow-xs">
           
-          <div className="flex items-center gap-4 text-xs font-bold text-stone-500 uppercase tracking-widest mb-8 border-b border-stone-100 pb-4">
-            <span>Posted: Today</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-saffron-400"></span>
-            <span>Official Update</span>
-          </div>
-
           <div className="max-w-none text-stone-700">
             <p className="text-lg md:text-xl font-medium text-stone-700 leading-relaxed mb-6">
-              <strong>Jai Mata Di!</strong> We are pleased to inform all devotees that the Shri Mata Vaishno Devi Yatra has officially resumed from Katra base camp. The yatra was temporarily paused due to adverse weather conditions, but following clearance, pilgrims are now allowed to proceed towards the Holy Bhawan.
+              Check the <a className="font-semibold text-crimson-800 underline" href="https://www.maavaishnodevi.org/">official Shri Mata Vaishno Devi Shrine Board website</a> for announcements on Yatra suspensions, resumptions and track access before leaving for Katra.
             </p>
 
             <h2 className="text-2xl font-bold mt-10 mb-4 border-l-4 border-emerald-500 pl-4">Current Weather & Route Status</h2>
             <p className="mb-6">
-              The weather in Katra and at the Bhawan is currently stable. The sun is out, and the tracking path has been cleared of any minor disruptions. The Shrine Board has deployed extra staff to ensure the safety and comfort of all yatris.
+              Use the weather guide for Katra and Bhawan conditions. Check Shrine Board announcements and follow instructions from staff on the ground for track and service updates.
             </p>
             
             <ul className="space-y-3 my-6 bg-stone-50 p-6 rounded-2xl border border-stone-100 list-none pl-0">
               <li className="flex items-center gap-3">
-                <span className="text-emerald-500 font-bold text-lg">✔</span>
-                <span className="text-stone-700"><strong>Trek Route (Tarakote Marg & Banganga):</strong> Fully Open and Operational.</span>
+                <Link className="font-semibold text-crimson-800 underline" href="/trek">Trek routes via Tarakote Marg and Banganga</Link>
               </li>
               <li className="flex items-center gap-3">
-                <span className="text-emerald-500 font-bold text-lg">✔</span>
-                <span className="text-stone-700"><strong>Helicopter Services:</strong> Resumed (Subject to visibility and wind speeds).</span>
+                <Link className="font-semibold text-crimson-800 underline" href="/services/helicopter">Helicopter service guide</Link>
               </li>
               <li className="flex items-center gap-3">
-                <span className="text-emerald-500 font-bold text-lg">✔</span>
-                <span className="text-stone-700"><strong>Battery Car Services:</strong> Operating normally on the Adhkuwari to Bhawan route.</span>
+                <Link className="font-semibold text-crimson-800 underline" href="/services/battery-car">Battery car service guide</Link>
               </li>
               <li className="flex items-center gap-3">
-                <span className="text-emerald-500 font-bold text-lg">✔</span>
-                <span className="text-stone-700"><strong>Passenger Ropeway:</strong> Running smoothly between Bhawan and Bhairon Temple.</span>
+                <Link className="font-semibold text-crimson-800 underline" href="/services/ropeway">Bhawan to Bhairon Temple ropeway guide</Link>
               </li>
             </ul>
 
             <h2 className="text-2xl font-bold mt-10 mb-4 border-l-4 border-saffron-500 pl-4">Important Guidelines for Pilgrims</h2>
             <p className="mb-6">
-              While the yatra has resumed, pilgrims are advised to follow these strict guidelines to ensure a safe journey:
+              Review registration and clothing guidance before setting out.
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
@@ -114,10 +108,6 @@ export default function YatraResumeBlog() {
                 <p className="text-sm text-stone-600 m-0">Temperatures drop significantly at the Bhawan and Sanjichhat. Please carry heavy woolens, especially if traveling with children or elderly.</p>
               </div>
             </div>
-
-            <p className="mt-8">
-              The Shrine Board is continuously monitoring the situation. Free Langar facilities at Tarakote Marg, Sanjichhat, and Bhairon Ji are fully functional round the clock to serve hot meals to devotees. Medical units at all major stops are also on high alert.
-            </p>
 
             <div className="mt-10 p-8 bg-crimson-50 border border-crimson-100 rounded-3xl text-center">
               <h3 className="text-xl font-bold text-crimson-900 mb-2 mt-0">Ready to start your journey?</h3>

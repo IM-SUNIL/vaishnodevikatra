@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 
 export default function FAQAccordion({ items = [] }) {
   const [openIndex, setOpenIndex] = useState(null);
+  const accordionId = useId();
 
   const toggleIndex = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -15,6 +16,7 @@ export default function FAQAccordion({ items = [] }) {
     <div className="space-y-4">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
+        const answerId = `${accordionId}-answer-${index}`;
         return (
           <div
             key={index}
@@ -26,12 +28,14 @@ export default function FAQAccordion({ items = [] }) {
           >
             {/* Accordion Trigger */}
             <button
+              type="button"
               onClick={() => toggleIndex(index)}
-              className="w-full flex items-center justify-between p-5 text-left font-medium transition-colors"
+              className="w-full flex items-center justify-between gap-3 p-4 text-left font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-saffron-700 sm:p-5"
               aria-expanded={isOpen}
+              aria-controls={answerId}
             >
               <span className={`text-base md:text-lg font-semibold leading-snug transition-colors duration-200 ${
-                isOpen ? "text-saffron-600 font-display" : "text-stone-800"
+                isOpen ? "text-saffron-800" : "text-stone-800"
               }`}>
                 {item.question}
               </span>
@@ -52,6 +56,8 @@ export default function FAQAccordion({ items = [] }) {
 
             {/* Accordion Content Container with smooth height animation */}
             <div
+              id={answerId}
+              inert={!isOpen}
               className={`grid transition-all duration-300 ease-in-out ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}

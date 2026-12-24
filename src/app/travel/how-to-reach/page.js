@@ -23,7 +23,7 @@ const routeCards = [
     mode: "By Air ✈️",
     accent: "border-saffron-400 bg-saffron-50/40",
     tag: "Fastest",
-    tagColor: "bg-saffron-500 text-white",
+    tagColor: "bg-saffron-700 text-white",
     steps: [
       {
         title: "Nearest Airport — Jammu Airport (IXJ)",
@@ -111,11 +111,11 @@ export default function HowToReachPage() {
       <section className="relative bg-stone-900 overflow-hidden">
         <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-saffron-500/10 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -right-12 w-56 h-56 rounded-full bg-crimson-700/15 blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-20 text-center">
           <span className="inline-block text-xs font-bold text-saffron-400 tracking-widest uppercase bg-saffron-950/50 px-4 py-1.5 rounded-full mb-4">
             Travel Info
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
             How to Reach Katra
           </h1>
           <p className="mt-4 text-stone-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed">

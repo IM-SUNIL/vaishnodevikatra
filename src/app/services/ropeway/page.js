@@ -32,7 +32,7 @@ export default function RopewayBookingPage() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-cream-50 animate-fade-in-up">
       {/* Hero Section */}
-      <section className="relative h-[25vh] md:h-[35vh] w-full flex items-center overflow-hidden bg-stone-900">
+      <section className="relative w-full flex items-center overflow-hidden bg-stone-900 py-8 md:min-h-[35svh] md:py-12">
         <div className="absolute inset-0 z-0">
           <Image
             src="/shrineservices/ropeway.jpg"

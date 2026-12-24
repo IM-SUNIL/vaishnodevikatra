@@ -6,33 +6,32 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return <Navigation key={pathname} pathname={pathname} scrolled={scrolled} />;
+}
+
+function Navigation({ pathname, scrolled }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [guidesDropdownOpen, setGuidesDropdownOpen] = useState(false);
   const [bookingDropdownOpen, setBookingDropdownOpen] = useState(false);
   const [travelDropdownOpen, setTravelDropdownOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-
-  // Handle scroll events to make navbar sticky and stylish
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+    if (!mobileMenuOpen) return;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close menus on page change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setGuidesDropdownOpen(false);
-    setBookingDropdownOpen(false);
-    setTravelDropdownOpen(false);
-  }, [pathname]);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
 
   const guidesLinks = [
     { name: "Trek Distance & Route Guide", href: "/trek" },
@@ -63,7 +62,7 @@ export default function Navbar() {
     <header className="w-full z-50 flex flex-col">
       {/* Top Utility Bar (Styled like Official Board Website) */}
       <div className="bg-crimson-700 text-white py-2.5 px-4 text-xs font-semibold border-b border-crimson-800/40 shadow-inner z-50">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 md:flex-nowrap md:gap-4">
           {/* Left Buttons */}
           <div className="flex items-center gap-2">
             <a
@@ -77,7 +76,7 @@ export default function Navbar() {
           </div>
 
           {/* Center Text (Jai Mata Di) */}
-          <div className="text-yellow-300 font-extrabold text-[11px] md:text-base tracking-widest drop-shadow-xs font-display">
+          <div lang="hi" className="whitespace-nowrap text-yellow-300 font-extrabold text-xs leading-relaxed md:text-base md:tracking-widest drop-shadow-xs font-display">
             जय माता दी
           </div>
 
@@ -188,6 +187,7 @@ export default function Navbar() {
 
               {/* Guides Dropdown Menu Panel */}
               <div
+                inert={!guidesDropdownOpen}
                 className={`absolute left-0 mt-1 w-64 bg-white border border-stone-150 rounded-2xl shadow-xl py-3 z-50 transition-all duration-250 ${
                   guidesDropdownOpen
                     ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -244,6 +244,7 @@ export default function Navbar() {
 
               {/* Online Booking Panel */}
               <div
+                inert={!bookingDropdownOpen}
                 className={`absolute left-0 mt-1 w-56 bg-white border border-stone-150 rounded-2xl shadow-xl py-3 z-50 transition-all duration-250 ${
                   bookingDropdownOpen
                     ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -300,6 +301,7 @@ export default function Navbar() {
 
               {/* Travel Info Panel */}
               <div
+                inert={!travelDropdownOpen}
                 className={`absolute left-0 mt-1 w-56 bg-white border border-stone-150 rounded-2xl shadow-xl py-3 z-50 transition-all duration-250 ${
                   travelDropdownOpen
                     ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -366,6 +368,8 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-stone-700 p-2 rounded-lg hover:bg-stone-100 focus:outline-none transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? (
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -384,11 +388,11 @@ export default function Navbar() {
       {/* Scrolling Advisory Bar (Styled below main Nav) */}
       <div className="bg-gold-500 text-stone-900 py-1.5 px-4 text-xs font-bold overflow-hidden border-b border-gold-600/10 shadow-xs relative">
         <div className="max-w-7xl mx-auto flex items-center">
-          <span className="bg-crimson-700 text-white text-[9px] uppercase font-extrabold px-1.5 py-0.5 rounded-xs animate-pulse flex-shrink-0 mr-4 shadow-sm">
+          <span className="bg-crimson-700 text-white text-[9px] uppercase font-extrabold px-1.5 py-0.5 rounded-xs flex-shrink-0 mr-4 shadow-sm">
             LATEST ADVISORY
           </span>
-          <div className="w-full overflow-hidden whitespace-nowrap">
-            <div className="inline-block animate-marquee hover:[animation-play-state:paused] cursor-pointer">
+          <div className="w-full overflow-hidden whitespace-nowrap motion-reduce:whitespace-normal">
+            <div className="inline-block motion-safe:animate-marquee hover:[animation-play-state:paused]">
               📢 RFID Cards are MANDATORY for all Yatris. Collect your card immediately upon arrival at Katra. • Online registration is highly recommended to avoid counter queues. • Helicopter & Room bookings should only be done via the official website. • Heavy rain may affect ropeway services, please check status beforehand.
             </div>
           </div>
@@ -397,18 +401,20 @@ export default function Navbar() {
 
       {/* Mobile Drawer Navigation */}
       <div
-        className={`lg:hidden fixed inset-0 z-40 bg-stone-900/40 backdrop-blur-xs transition-opacity duration-300 ${
+        className={`lg:hidden fixed inset-0 z-60 bg-stone-900/40 backdrop-blur-xs transition-opacity duration-300 ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileMenuOpen(false)}
       >
         <div
-          className={`fixed right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl py-6 px-6 overflow-y-auto z-50 transition-transform duration-300 ease-in-out ${
+          id="mobile-navigation"
+          inert={!mobileMenuOpen}
+          className={`fixed right-0 top-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl pb-6 px-5 overflow-y-auto overscroll-contain z-50 transition-transform duration-300 ease-in-out ${
             mobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between mb-8 pb-4 border-b border-stone-100">
+          <div className="sticky top-0 z-10 mb-4 flex items-center justify-between border-b border-stone-100 bg-white py-2">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 relative overflow-hidden rounded-full border border-stone-200 bg-white flex-shrink-0">
                 <Image
@@ -423,7 +429,8 @@ export default function Navbar() {
             </div>
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="text-stone-500 hover:text-stone-800 p-1 rounded-full hover:bg-stone-50"
+              aria-label="Close menu"
+              className="grid size-11 place-items-center rounded-full text-stone-600 hover:bg-stone-50 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-saffron-700"
             >
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -431,7 +438,7 @@ export default function Navbar() {
             </button>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-2">
             <Link
               href="/"
               className={`block py-2 text-base font-bold rounded-lg px-3 transition-colors ${
@@ -454,6 +461,8 @@ export default function Navbar() {
             <div className="border-t border-stone-50 pt-2">
               <button
                 onClick={() => setGuidesDropdownOpen(!guidesDropdownOpen)}
+                aria-expanded={guidesDropdownOpen}
+                aria-controls="mobile-guides-links"
                 className="w-full flex items-center justify-between py-2 text-base font-bold text-stone-700 px-3 rounded-lg hover:bg-stone-50"
               >
                 <span>Yatra Guides</span>
@@ -471,9 +480,9 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`pl-4 mt-1 border-l border-saffron-100 overflow-hidden transition-all duration-300 ${
-                  guidesDropdownOpen ? "max-h-[500px] opacity-100 py-1" : "max-h-0 opacity-0"
-                }`}
+                id="mobile-guides-links"
+                hidden={!guidesDropdownOpen}
+                className="mt-1 border-l border-saffron-100 py-1 pl-4"
               >
                 {guidesLinks.map((link) => (
                   <Link
@@ -493,6 +502,8 @@ export default function Navbar() {
             <div className="border-t border-stone-50 pt-2">
               <button
                 onClick={() => setBookingDropdownOpen(!bookingDropdownOpen)}
+                aria-expanded={bookingDropdownOpen}
+                aria-controls="mobile-booking-links"
                 className="w-full flex items-center justify-between py-2 text-base font-bold text-stone-700 px-3 rounded-lg hover:bg-stone-50"
               >
                 <span>Online Booking</span>
@@ -510,9 +521,9 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`pl-4 mt-1 border-l border-saffron-100 overflow-hidden transition-all duration-300 ${
-                  bookingDropdownOpen ? "max-h-40 opacity-100 py-1" : "max-h-0 opacity-0"
-                }`}
+                id="mobile-booking-links"
+                hidden={!bookingDropdownOpen}
+                className="mt-1 border-l border-saffron-100 py-1 pl-4"
               >
                 {bookingLinks.map((link) => (
                   <Link
@@ -532,6 +543,8 @@ export default function Navbar() {
             <div className="border-t border-stone-50 pt-2">
               <button
                 onClick={() => setTravelDropdownOpen(!travelDropdownOpen)}
+                aria-expanded={travelDropdownOpen}
+                aria-controls="mobile-travel-links"
                 className="w-full flex items-center justify-between py-2 text-base font-bold text-stone-700 px-3 rounded-lg hover:bg-stone-50"
               >
                 <span>Travel Info</span>
@@ -549,9 +562,9 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`pl-4 mt-1 border-l border-saffron-100 overflow-hidden transition-all duration-300 ${
-                  travelDropdownOpen ? "max-h-40 opacity-100 py-1" : "max-h-0 opacity-0"
-                }`}
+                id="mobile-travel-links"
+                hidden={!travelDropdownOpen}
+                className="mt-1 border-l border-saffron-100 py-1 pl-4"
               >
                 {travelLinks.map((link) => (
                   <Link

@@ -169,11 +169,11 @@ export default function TrekPage() {
       <section className="relative bg-stone-900 overflow-hidden">
         <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-saffron-500/10 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -right-12 w-56 h-56 rounded-full bg-crimson-700/15 blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-20 text-center">
           <span className="inline-block text-xs font-bold text-saffron-400 tracking-widest uppercase bg-saffron-950/50 px-4 py-1.5 rounded-full mb-4">
             Trek Guide
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-display text-white leading-tight">
             Vaishno Devi Trek Route
           </h1>
           <p className="mt-4 text-stone-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
@@ -181,8 +181,8 @@ export default function TrekPage() {
             altitude, distance, stops, facilities and timings for every checkpoint.
           </p>
           {/* Quick answer box targeting featured snippet */}
-          <div className="mt-8 inline-block bg-white/10 border border-white/20 rounded-2xl px-8 py-4 backdrop-blur-sm text-left">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div className="mt-5 md:mt-8 inline-block bg-white/10 border border-white/20 rounded-2xl px-3 sm:px-8 py-3 sm:py-4 backdrop-blur-sm text-left">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 text-center">
               {[
                 { label: "Trek Distance", value: "12 km", sub: "(Katra to Bhawan)" },
                 { label: "Bhawan Height", value: "5,200 ft", sub: "(1,584 m) sea level" },

@@ -93,7 +93,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-cream-50 animate-fade-in-up">
       {/* 1. Hero Section */}
-      <section className="relative h-[30vh] md:h-[40vh] w-full flex items-center overflow-hidden bg-stone-900">
+      <section className="relative w-full flex items-center overflow-hidden bg-stone-900 py-8 md:min-h-[40svh] md:py-12">
         <div className="absolute inset-0 z-0">
           <Image
             src="/vaishnodevi_hero_bg.png"
@@ -155,7 +155,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-center gap-3">
                 <span className="text-saffron-600 text-lg">⛰️</span>
-                <span>Situated in Trikuta Hills (meaning 'Three-Peaked Hills')</span>
+                <span>Situated in Trikuta Hills (meaning &apos;Three-Peaked Hills&apos;)</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="text-saffron-600 text-lg">🐚</span>
@@ -223,7 +223,7 @@ export default function AboutPage() {
               Pandit Sridhar was a poor Brahmin priest who lived in Hansali village near Katra. He was a devout worshipper of the Mother Goddess but had no resources to host a community meal (Bhandara) as guided in a vision. The Goddess appeared as a young girl (Vaishnavi) and organized a grand feast where all local villagers, including the sage Gorakhnath and his disciple Bhairon Nath, were miraculously fed from a small pot.
             </p>
             <p className="text-stone-650 text-sm leading-relaxed">
-              Following this, the young girl vanished to escape Bhairon's pursuit. Pandit Sridhar, filled with grief, began a deep fast. Mata appeared in his dreams and guided him to the cave in the Trikuta Hills, showing him the natural entrance and the three Pindies. Pandit Sridhar's descendants have served as priests in the cave for generations.
+              Following this, the young girl vanished to escape Bhairon&apos;s pursuit. Pandit Sridhar, filled with grief, began a deep fast. Mata appeared in his dreams and guided him to the cave in the Trikuta Hills, showing him the natural entrance and the three Pindies. Pandit Sridhar&apos;s descendants have served as priests in the cave for generations.
             </p>
           </div>
 
@@ -235,7 +235,7 @@ export default function AboutPage() {
               Bhairon Nath, a powerful tantric yogi, chased Vaishnavi up the hills. To escape him, the Goddess paused at Banganga, Charan Paduka, and the Garbh Joon cave at Adhkuwari, where she observed nine months of meditation. When Bhairon discovered her location, the Goddess took the form of Maha Kali and decapitated him at the entrance of the Holy Cave.
             </p>
             <p className="text-stone-650 text-sm leading-relaxed">
-              Upon dying, Bhairon realized her divinity and begged for forgiveness. The compassionate Mother Goddess forgave him and blessed him, decreeing that no pilgrim's journey would be considered complete without paying respects at the Bhairon Nath Temple, situated at the peak (6,600 ft) directly above the Holy Cave.
+              Upon dying, Bhairon realized her divinity and begged for forgiveness. The compassionate Mother Goddess forgave him and blessed him, decreeing that no pilgrim&apos;s journey would be considered complete without paying respects at the Bhairon Nath Temple, situated at the peak (6,600 ft) directly above the Holy Cave.
             </p>
           </div>
         </div>

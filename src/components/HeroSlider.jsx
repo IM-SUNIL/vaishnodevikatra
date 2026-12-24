@@ -19,7 +19,7 @@ export default function HeroSlider({ images = [], children }) {
   if (!images || images.length === 0) return null;
 
   return (
-    <section className="relative h-[70vh] md:h-[85vh] w-full overflow-hidden flex items-center bg-stone-950">
+    <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-stone-950 pt-8 pb-3 md:min-h-[85vh] md:py-16">
       {/* Background Images Layer */}
       <div className="absolute inset-0 z-0">
         {images.map((src, index) => {
@@ -41,7 +41,8 @@ export default function HeroSlider({ images = [], children }) {
             </div>
           );
         })}
-        {/* Left-focused gradient overlay for dark text contrast */}
+        {/* Contrast behind the text on narrow screens and the left-aligned desktop hero */}
+        <div className="absolute inset-0 bg-stone-950/30 md:hidden"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-900/60 to-transparent z-10"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950/40 via-transparent to-transparent z-10"></div>
       </div>
@@ -55,18 +56,20 @@ export default function HeroSlider({ images = [], children }) {
 
       {/* Pagination Indicator Dots */}
       {images.length > 1 && (
-        <div className="absolute bottom-6 left-0 right-0 z-30 flex justify-center gap-2">
+        <div className="relative z-30 mt-3 flex justify-center gap-1 md:absolute md:inset-x-0 md:bottom-12 md:mt-0 md:gap-2">
           {images.map((_, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => setActiveIndex(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                index === activeIndex
-                  ? "bg-saffron-500 w-8"
-                  : "bg-white/40 hover:bg-white/70"
-              }`}
+              className="grid h-8 min-w-8 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:h-auto md:min-w-0"
               aria-label={`Go to slide ${index + 1}`}
-            />
+              aria-current={index === activeIndex ? "true" : undefined}
+            >
+              <span aria-hidden="true" className={`h-2.5 rounded-full transition-all duration-300 ${
+                index === activeIndex ? "w-8 bg-saffron-500" : "w-2.5 bg-white/60"
+              }`} />
+            </button>
           ))}
         </div>
       )}

@@ -5,29 +5,47 @@
   --color-saffron-50: #fff7ed;
   --color-saffron-100: #ffedd5;
   --color-saffron-200: #fed7aa;
+  --color-saffron-300: #fdba74;
+  --color-saffron-400: #fb923c;
   --color-saffron-500: #f97316;
   --color-saffron-600: #ea580c;
   --color-saffron-700: #c2410c;
   --color-saffron-800: #9a3412;
   --color-saffron-900: #7c2d12;
+  --color-saffron-950: #431407;
   
   --color-crimson-50: #fef2f2;
   --color-crimson-100: #fee2e2;
+  --color-crimson-200: #fecaca;
+  --color-crimson-300: #fca5a5;
+  --color-crimson-400: #f87171;
   --color-crimson-500: #ef4444;
   --color-crimson-600: #dc2626;
   --color-crimson-700: #b91c1c;
   --color-crimson-800: #991b1b;
+  --color-crimson-850: #8c1c1c;
   --color-crimson-900: #7f1d1d;
+  --color-crimson-950: #450a0a;
   
   --color-gold-50: #fefce8;
   --color-gold-100: #fef9c3;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
   --color-gold-500: #eab308;
   --color-gold-600: #d97706;
   --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-950: #451a03;
   
   --color-cream-50: #fdfbf7;
   --color-cream-100: #f9f5eb;
   --color-cream-200: #f3ebd6;
+
+  --color-stone-150: #ece9e5;
+  --color-stone-550: #6a6159;
+  --color-stone-650: #514a44;
+  --color-stone-850: #241f1c;
 
   /* Typography mapping */
   --font-display: var(--font-cinzel), serif;
@@ -72,17 +90,35 @@ body {
 
 /* Custom premium styles */
 .text-gradient-saffron {
-  background: linear-gradient(135deg, var(--color-saffron-600) 0%, var(--color-crimson-700) 100%);
+  background: linear-gradient(135deg, var(--color-saffron-700) 0%, var(--color-crimson-700) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.bg-gradient-saffron {
-  background: linear-gradient(135deg, var(--color-saffron-600) 0%, var(--color-crimson-700) 100%);
+.text-gradient-gold {
+  color: var(--color-gold-200);
+  background: linear-gradient(135deg, var(--color-gold-100), var(--color-gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.bg-gradient-gold {
-  background: linear-gradient(135deg, var(--color-saffron-500) 0%, var(--color-gold-600) 100%);
+.bg-gradient-saffron {
+  background-image: linear-gradient(135deg, var(--color-saffron-700), var(--color-crimson-700));
+}
+
+.hover\:bg-gradient-gold:hover {
+  background-image: linear-gradient(135deg, var(--color-saffron-800), var(--color-gold-700));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in-up {
+    animation: none;
+  }
 }
 
 /* Custom scrollbar styling */

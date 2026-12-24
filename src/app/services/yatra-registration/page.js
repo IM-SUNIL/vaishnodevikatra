@@ -32,7 +32,7 @@ export default function YatraRegistrationPage() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-cream-50 animate-fade-in-up">
       {/* Hero Section */}
-      <section className="relative h-[25vh] md:h-[35vh] w-full flex items-center overflow-hidden bg-stone-900">
+      <section className="relative w-full flex items-center overflow-hidden bg-stone-900 py-8 md:min-h-[35svh] md:py-12">
         <div className="absolute inset-0 z-0">
           <Image
             src="/shrineservices/yatraregistration.jpg"
@@ -114,7 +114,7 @@ export default function YatraRegistrationPage() {
                   <div className="w-6 h-6 rounded-full bg-saffron-100 text-saffron-700 font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">1</div>
                   <div>
                     <strong className="text-stone-900 block mb-0.5">Online Pre-Registration</strong>
-                    Log in to the official Shrine Board booking portal. Navigate to "Yatra Registration", choose your date, enter pilgrim details (Name, Age, Address, Photo ID details), and download the Registration Slip.
+                    Log in to the official Shrine Board booking portal. Navigate to &quot;Yatra Registration&quot;, choose your date, enter pilgrim details (Name, Age, Address, Photo ID details), and download the Registration Slip.
                   </div>
                 </div>
                 <div className="flex gap-3">
