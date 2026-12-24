@@ -1,19 +1,24 @@
 const locations = [
   // Katra town centre: https://cityapi.org/cities/in/katra
-  { name: "Katra", label: "Yatra base town", latitude: 32.99167, longitude: 74.93195 },
+  { name: "Katra", label: "Yatra base town", latitude: 32.99167, longitude: 74.93195, maxDistanceKm: 2 },
   // Vaishno Devi shrine on Trikuta hill: https://mapcarta.com/W166322199
-  { name: "Bhawan", label: "Vaishno Devi shrine", latitude: 33.03008, longitude: 74.94809 },
+  { name: "Bhawan", label: "Vaishno Devi shrine", latitude: 33.03008, longitude: 74.94809, maxDistanceKm: 4 },
 ];
 
-function parseWeather(payload, { latitude, longitude }) {
+function parseWeather(payload, { latitude, longitude, maxDistanceKm }) {
   const { location, current, forecast } = payload ?? {};
   const days = forecast?.forecastday;
-  const coordinatesMatch =
-    Number.isFinite(location?.lat) && Number.isFinite(location?.lon) &&
-    Math.hypot(location.lat - latitude, location.lon - longitude) < 0.02;
+  if (!Number.isFinite(location?.lat) || !Number.isFinite(location?.lon) ||
+      typeof location.name !== "string" || !location.name.trim()) return null;
+
+  // Approximate straight-line distance over this small area.
+  const distanceKm = 111.2 * Math.hypot(
+    location.lat - latitude,
+    (location.lon - longitude) * Math.cos(latitude * Math.PI / 180),
+  );
 
   if (
-    !coordinatesMatch ||
+    distanceKm > maxDistanceKm ||
     !Number.isFinite(current?.temp_c) ||
     !Number.isFinite(current?.feelslike_c) ||
     typeof current?.condition?.text !== "string" ||
@@ -44,6 +49,8 @@ function parseWeather(payload, { latitude, longitude }) {
   )) return null;
 
   return {
+    sourceLocation: location.name.trim(),
+    sourceDistanceKm: distanceKm,
     temperature: current.temp_c,
     feelsLike: current.feelslike_c,
     summary: current.condition.text,

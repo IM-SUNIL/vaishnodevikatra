@@ -5,7 +5,7 @@ import { getWeather } from "./weather.mjs";
 function fixture(url, temp = 15) {
   const [lat, lon] = url.searchParams.get("q").split(",").map(Number);
   return {
-    location: { lat, lon },
+    location: { name: "Fixture location", lat, lon },
     current: {
       temp_c: temp,
       feelslike_c: temp - 1,
@@ -64,9 +64,21 @@ test("rejects malformed responses and a Bhawan response resolved to Katra", asyn
   const [katra, bhawan] = await getWeather("mock-key", async (url) => {
     if (url.searchParams.get("q").startsWith("32.")) return new Response("{");
     const data = fixture(url);
-    data.location = { lat: 32.99, lon: 74.93 };
+    data.location = { name: "Katra", lat: 32.99, lon: 74.93 };
     return Response.json(data);
   });
   assert.equal(katra.weather, null);
   assert.equal(bhawan.weather, null);
+});
+
+test("keeps a nearby Bhawan estimate labeled with the provider location and distance", async () => {
+  const [, bhawan] = await getWeather("mock-key", async (url) => {
+    const data = fixture(url);
+    if (url.searchParams.get("q").startsWith("33.")) {
+      data.location = { name: "Hansal", lat: 32.996, lon: 74.943 };
+    }
+    return Response.json(data);
+  });
+  assert.equal(bhawan.weather.sourceLocation, "Hansal");
+  assert.equal(bhawan.weather.sourceDistanceKm.toFixed(1), "3.8");
 });

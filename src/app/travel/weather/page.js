@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getWeather } from "./weather.mjs";
 
 const title = "Vaishno Devi Weather Today & Temperature | Katra, Bhawan";
-const description = "Check Vaishno Devi ka mausam, Katra temperature today, and a 3-day forecast for Katra and Bhawan. See snowfall months and the best time to visit Vaishno Devi.";
+const description = "Check Vaishno Devi temperature today, Katra ka mausam and 3-day forecasts near Katra and Bhawan. See snowfall months and the best time to visit Vaishno Devi.";
 const canonical = "https://vaishnodevikatra.in/travel/weather";
 
 export const metadata = {
@@ -165,6 +165,11 @@ function LocationWeather({ name, label, weather }) {
       <p className="text-sm text-stone-600">{label}</p>
       {weather ? (
         <>
+          {weather.sourceDistanceKm >= 0.1 && (
+            <p className="mt-2 text-xs leading-relaxed text-stone-600">
+              Nearby estimate for {weather.sourceLocation}, about {weather.sourceDistanceKm.toFixed(1)} km from {name}.
+            </p>
+          )}
           <p className="mt-4 text-3xl font-bold text-stone-900">{weather.temperature}°C</p>
           <p className="mt-1 text-sm text-stone-700">{weather.summary} · Feels like {weather.feelsLike}°C</p>
           <p className="mt-2 text-xs text-stone-600">
@@ -222,7 +227,7 @@ export default async function WeatherPage() {
             <h2 id="current-weather" className="text-lg font-bold leading-snug text-stone-900 sm:text-xl">
               Katra and Bhawan Temperature Today
             </h2>
-            <p className="text-sm text-stone-600">Vaishno Devi ka mausam, with separate conditions for the base town and the shrine.</p>
+            <p className="text-sm text-stone-600">Check Vaishno Devi ka mausam with current temperatures, feels-like readings and 3-day forecasts for locations near Katra and Bhawan.</p>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {locations.map((location) => <LocationWeather key={location.name} {...location} />)}
