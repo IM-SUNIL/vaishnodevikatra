@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import NoticeBox from "@/components/NoticeBox";
+import YatraNotice from "@/components/YatraNotice";
 import Timeline from "@/components/Timeline";
 import HeroSlider from "@/components/HeroSlider";
 import YoutubePopup from "@/components/YoutubePopup";
@@ -251,11 +251,7 @@ export default function Home() {
 
       {/* 2. Yatra Updates */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:w-auto md:-mt-10 relative z-20 flex flex-col gap-4">
-        <Link href="/blogs/yatra-resume" className="block w-full cursor-pointer hover:opacity-95 transition-opacity">
-          <NoticeBox type="success" title="Mata Vaishno Devi Yatra Updates">
-            Find official Shrine Board updates on Yatra status, track conditions and transport before you travel.
-          </NoticeBox>
-        </Link>
+        <YatraNotice />
       </section>
 
       {/* 3. Quick Stats Bar */}

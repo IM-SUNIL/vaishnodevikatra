@@ -15,6 +15,7 @@ export default function sitemap() {
     // Travel guides
     { path: "/travel/how-to-reach", priority: 0.9, changeFrequency: "monthly" },
     { path: "/travel/packing-guide", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/travel/yatra-status", priority: 0.9, changeFrequency: "daily" },
     { path: "/travel/weather", priority: 0.9, changeFrequency: "daily" },
     
     // Services

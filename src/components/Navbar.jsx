@@ -48,6 +48,7 @@ function Navigation({ pathname, scrolled }) {
 
   const travelLinks = [
     { name: "How to Reach", href: "/travel/how-to-reach" },
+    { name: "Yatra Status", href: "/travel/yatra-status" },
     { name: "Weather Guide", href: "/travel/weather" },
     { name: "Packing Guide", href: "/travel/packing-guide" },
   ];

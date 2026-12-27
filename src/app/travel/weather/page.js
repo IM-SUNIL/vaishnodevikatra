@@ -1,3 +1,4 @@
+import YatraNotice from "@/components/YatraNotice";
 import Link from "next/link";
 import { getWeather } from "./weather.mjs";
 
@@ -223,6 +224,7 @@ export default async function WeatherPage() {
 
       <div className="mx-auto w-full max-w-7xl space-y-14 px-4 pb-14 sm:px-6 lg:px-8">
         <section aria-labelledby="current-weather" className="space-y-3 sm:space-y-4">
+          <YatraNotice />
           <div className="space-y-1">
             <h2 id="current-weather" className="text-lg font-bold leading-snug text-stone-900 sm:text-xl">
               Katra and Bhawan Temperature Today
