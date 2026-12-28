@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getWeather } from "./weather.mjs";
+import { getWeatherApiWeather as getWeather } from "./weather.mjs";
 
 function fixture(url, temp = 15) {
   const [lat, lon] = url.searchParams.get("q").split(",").map(Number);

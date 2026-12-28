@@ -1,8 +1,10 @@
+import { fetchMetWeather } from "./met-weather.mjs";
+
 const locations = [
   // Katra town centre: https://cityapi.org/cities/in/katra
-  { name: "Katra", label: "Yatra base town", latitude: 32.99167, longitude: 74.93195, maxDistanceKm: 2 },
+  { name: "Katra", label: "Yatra base town", latitude: 32.99167, longitude: 74.93195, elevation: 762, maxDistanceKm: 2 },
   // Vaishno Devi shrine on Trikuta hill: https://mapcarta.com/W166322199
-  { name: "Bhawan", label: "Vaishno Devi shrine", latitude: 33.03008, longitude: 74.94809, maxDistanceKm: 4 },
+  { name: "Bhawan", label: "Vaishno Devi shrine", latitude: 33.03008, longitude: 74.94809, elevation: 1585, maxDistanceKm: 4 },
 ];
 
 function parseWeather(payload, { latitude, longitude, maxDistanceKm }) {
@@ -49,6 +51,7 @@ function parseWeather(payload, { latitude, longitude, maxDistanceKm }) {
   )) return null;
 
   return {
+    provider: "weatherapi",
     sourceLocation: location.name.trim(),
     sourceDistanceKm: distanceKm,
     temperature: current.temp_c,
@@ -79,11 +82,26 @@ async function fetchWeather(location, key, fetcher) {
 }
 
 // Used exclusively by the weather route's Server Component.
-export async function getWeather(key = process.env.WEATHERAPI_KEY, fetcher = fetch) {
+export async function getWeatherApiWeather(key = process.env.WEATHERAPI_KEY, fetcher = fetch) {
   const apiKey = key?.trim();
   return Promise.all(locations.map(async (location) => ({
     name: location.name,
     label: location.label,
     weather: apiKey ? await fetchWeather(location, apiKey, fetcher) : null,
   })));
+}
+
+// Prefer the same altitude-aware model for both destinations. If it is
+// unavailable, never substitute a low-elevation regional value for Bhawan.
+export async function getWeather(key = process.env.WEATHERAPI_KEY, fetcher = fetch, now = Date.now()) {
+  const apiKey = key?.trim();
+  return Promise.all(locations.map(async (location) => {
+    const weather = await fetchMetWeather(location, fetcher, now);
+    return {
+      name: location.name,
+      label: location.label,
+      weather: weather ?? (location.name === "Katra" && apiKey
+        ? await fetchWeather(location, apiKey, fetcher) : null),
+    };
+  }));
 }

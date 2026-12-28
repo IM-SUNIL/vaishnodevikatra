@@ -166,17 +166,23 @@ function LocationWeather({ name, label, weather }) {
       <p className="text-sm text-stone-600">{label}</p>
       {weather ? (
         <>
-          {weather.sourceDistanceKm >= 0.1 && (
+          {weather.provider === "met" && (
             <p className="mt-2 text-xs leading-relaxed text-stone-600">
-              Nearby estimate for {weather.sourceLocation}, about {weather.sourceDistanceKm.toFixed(1)} km from {name}.
+              MET Norway · Elevation-aware forecast at approximately {weather.elevation.toLocaleString("en-IN")} m (model estimate, not a station reading).
+            </p>
+          )}
+          {weather.provider === "weatherapi" && (
+            <p className="mt-2 text-xs leading-relaxed text-stone-600">
+              WeatherAPI.com · Nearby estimate for {weather.sourceLocation}, about {weather.sourceDistanceKm.toFixed(1)} km from {name}.
             </p>
           )}
           <p className="mt-4 text-3xl font-bold text-stone-900">{weather.temperature}°C</p>
-          <p className="mt-1 text-sm text-stone-700">{weather.summary} · Feels like {weather.feelsLike}°C</p>
+          <p className="mt-1 text-sm text-stone-700">{weather.summary}{Number.isFinite(weather.feelsLike) ? ` · Feels like ${weather.feelsLike}°C` : Number.isFinite(weather.windKph) ? ` · Wind ${weather.windKph} km/h` : ""}</p>
           <p className="mt-2 text-xs text-stone-600">
-            Conditions updated <time dateTime={weather.updatedAt}>{updatedAtFormat.format(new Date(weather.updatedAt))} IST</time>
+            {weather.validAt ? <>Forecast for <time dateTime={weather.validAt}>{updatedAtFormat.format(new Date(weather.validAt))} IST</time> · Model updated </> : "Conditions updated "}<time dateTime={weather.updatedAt}>{updatedAtFormat.format(new Date(weather.updatedAt))} IST</time>
           </p>
           <h4 className="mt-5 text-sm font-semibold text-stone-900">3-day forecast</h4>
+          {weather.provider === "met" && <p className="mt-1 text-xs text-stone-500">Forecast temperature ranges; today covers the remaining hours.</p>}
           <ul className="mt-2 divide-y divide-stone-100">
             {weather.forecastDays.map(({ date, summary, high, low }) => (
               <li key={date} className="flex items-center justify-between gap-3 py-2 text-sm text-stone-700">
@@ -191,7 +197,7 @@ function LocationWeather({ name, label, weather }) {
         </>
       ) : (
         <p className="mt-4 rounded-xl bg-stone-50 p-3 text-sm text-stone-700">
-          Current conditions and forecast are temporarily unavailable. See the seasonal guide below.
+          {name === "Bhawan" ? "Bhawan-specific forecast is temporarily unavailable. We do not substitute Katra’s temperature for the shrine." : "Current conditions and forecast are temporarily unavailable. See the seasonal guide below."}
         </p>
       )}
     </article>
@@ -229,13 +235,13 @@ export default async function WeatherPage() {
             <h2 id="current-weather" className="text-lg font-bold leading-snug text-stone-900 sm:text-xl">
               Katra and Bhawan Temperature Today
             </h2>
-            <p className="text-sm text-stone-600">Check Vaishno Devi ka mausam with current temperatures, feels-like readings and 3-day forecasts for locations near Katra and Bhawan.</p>
+            <p className="text-sm text-stone-600">Check Vaishno Devi ka mausam with elevation-aware temperature estimates and 3-day forecasts for Katra and Bhawan.</p>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {locations.map((location) => <LocationWeather key={location.name} {...location} />)}
           </div>
           <p className="text-sm leading-relaxed text-stone-600">
-            Weather data from <a className="font-semibold text-saffron-800 underline" href="https://www.weatherapi.com/">WeatherAPI.com</a>.
+            Forecast data from <a className="font-semibold text-saffron-800 underline" href="https://docs.api.met.no/doc/locationforecast/">MET Norway</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), processed into local hourly and daily estimates. Katra regional fallback from <a className="font-semibold text-saffron-800 underline" href="https://www.weatherapi.com/">WeatherAPI.com</a>.
             Mountain conditions can vary along the trek. For track, helicopter and ropeway updates, check the{" "}
             <a className="font-semibold text-saffron-800 underline" href="https://www.maavaishnodevi.org/">official Shrine Board advisories</a>.
           </p>
@@ -247,7 +253,7 @@ export default async function WeatherPage() {
           <div>
             <p className="text-xs font-bold text-saffron-800 mb-1">Two Different Climates on the Same Trek</p>
             <p className="text-xs text-saffron-700 leading-relaxed">
-              Katra base camp sits at ~910 m (2,990 ft) while Bhawan is at ~1,584 m (5,200 ft) and Bhairon Nath Temple at ~2,010 m (6,600 ft). The temperature difference between Katra and Bhawan can be <strong>10–15°C colder</strong>. Always carry warm layers even in summer.
+              The <a className="underline" href="https://www.maavaishnodevi.org/blog/distancealtitudetemperature">Shrine Board’s altitude guide</a> lists Katra base camp at about 762 m (2,500 ft), Bhawan at 1,585 m (5,200 ft), and Bhairon Nath Temple at around 2,010 m (6,600 ft). Bhawan is generally cooler, but the temperature difference varies with weather and time of day. Always carry warm layers even in summer.
             </p>
           </div>
         </div>
@@ -325,8 +331,8 @@ export default async function WeatherPage() {
               <thead>
                 <tr className="bg-stone-50 border-b border-stone-100">
                   <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Month</th>
-                  <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Katra (910m)</th>
-                  <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Bhawan (1584m)</th>
+                  <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Katra (~762m)</th>
+                  <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Bhawan (~1585m)</th>
                   <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Snowfall</th>
                   <th className="px-5 py-3 font-bold text-stone-500 uppercase tracking-widest">Crowd Level</th>
                 </tr>
