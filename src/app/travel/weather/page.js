@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getWeather } from "./weather.mjs";
 
 const title = "Vaishno Devi Weather Today & Temperature | Katra, Bhawan";
-const description = "Check Vaishno Devi temperature today, Katra ka mausam and 3-day forecasts near Katra and Bhawan. See snowfall months and the best time to visit Vaishno Devi.";
+const description = "Check Vaishno Devi temperature today, Katra ka mausam and Bhawan weather forecasts up to 10 days. See snowfall months and the best time to visit Vaishno Devi.";
 const canonical = "https://vaishnodevikatra.in/travel/weather";
 
 export const metadata = {
@@ -116,25 +116,25 @@ const seasons = [
     accent: "border-stone-300 bg-stone-50/30",
     katTemp: "5°C – 18°C",
     bhawanTemp: "-8°C – 5°C",
-    crowd: "Low",
+    crowd: "Varies",
     highlights: [
-      "Lowest crowds — minimal wait times for Darshan",
-      "Snow-covered trail offers a rare, divine experience",
+      "Christmas and New Year can be especially busy, even in winter",
+      "Snow may fall at Bhawan and higher elevations, but is not guaranteed",
       "Check official updates if you plan to use helicopter services",
-      "Budget accommodation easily available",
+      "Plan accommodation ahead during holiday periods",
     ],
     warnings: [
       "Heavy snowfall may close the trek trail temporarily",
-      "Bhairon Nath ropeway often suspended in December–January",
-      "Mandatory to carry thermal layers, gloves, and waterproof shoes",
+      "Weather may interrupt ropeway services; check advisories",
+      "Carry warm layers, gloves, and shoes with good grip",
       "Check trail status on the official website before departure",
     ],
   },
 ];
 
 const tempTable = [
-  { month: "January", katra: "5°C – 18°C", bhawan: "-8°C – 2°C", snow: "Heavy", crowd: "Low" },
-  { month: "February", katra: "7°C – 20°C", bhawan: "-5°C – 4°C", snow: "Moderate", crowd: "Low" },
+  { month: "January", katra: "5°C – 18°C", bhawan: "-8°C – 2°C", snow: "Possible", crowd: "Varies" },
+  { month: "February", katra: "7°C – 20°C", bhawan: "-5°C – 4°C", snow: "Possible", crowd: "Varies" },
   { month: "March", katra: "12°C – 26°C", bhawan: "0°C – 10°C", snow: "Light", crowd: "Moderate" },
   { month: "April", katra: "16°C – 30°C", bhawan: "5°C – 15°C", snow: "None", crowd: "Very High (Navratri)" },
   { month: "May", katra: "22°C – 36°C", bhawan: "8°C – 18°C", snow: "None", crowd: "High" },
@@ -144,7 +144,7 @@ const tempTable = [
   { month: "September", katra: "22°C – 32°C", bhawan: "8°C – 18°C", snow: "None", crowd: "Moderate" },
   { month: "October", katra: "16°C – 28°C", bhawan: "4°C – 14°C", snow: "None", crowd: "Very High (Navratri)" },
   { month: "November", katra: "10°C – 22°C", bhawan: "-2°C – 8°C", snow: "Light", crowd: "Moderate" },
-  { month: "December", katra: "6°C – 18°C", bhawan: "-6°C – 2°C", snow: "Heavy", crowd: "Low" },
+  { month: "December", katra: "6°C – 18°C", bhawan: "-6°C – 2°C", snow: "Possible", crowd: "High near New Year" },
 ];
 
 function StarRating({ count }) {
@@ -204,6 +204,80 @@ function LocationWeather({ name, label, weather }) {
   );
 }
 
+function ExtendedForecast({ locations }) {
+  const forecasts = locations.map(({ weather }) =>
+    weather?.provider === "met" ? new Map(weather.extendedDays?.map(day => [day.date, day]) ?? []) : new Map());
+  const dates = [...new Set(forecasts.flatMap(map => [...map.keys()]))].sort();
+  return (
+    <section aria-labelledby="extended-weather" className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 id="extended-weather" className="font-display text-lg font-bold text-stone-900 sm:text-xl">Vaishno Devi weather forecast up to 10 days</h2>
+        <span className="rounded-full bg-saffron-50 px-2.5 py-1 text-xs font-semibold text-saffron-800">Extended outlook</span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-stone-600">Compare Katra and Bhawan for the rest of the forecast period, beyond the 3-day forecast above. Longer-range estimates are less certain; check again close to your travel date.</p>
+      {dates.length ? (
+        <details open className="mt-4 rounded-xl border border-stone-200">
+          <summary className="cursor-pointer px-3 py-3 text-sm font-semibold text-stone-800 sm:px-4">Temperature comparison (°C)</summary>
+          <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
+            <caption className="sr-only">Extended Katra and Bhawan temperature ranges from MET Norway, in Celsius</caption>
+            <thead className="bg-stone-50 text-stone-600">
+              <tr>
+                <th scope="col" className="w-[27%] px-2 py-2 sm:px-4">Date</th>
+                {locations.map(({ name }) => <th scope="col" key={name} className="px-2 py-2 sm:px-4">{name}<span className="block text-[10px] font-normal">Low / High</span></th>)}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100">
+              {dates.map(date => (
+                <tr key={date} className="text-stone-800">
+                  <th scope="row" className="px-2 py-2.5 font-medium sm:px-4"><time dateTime={date}>{forecastDateFormat.format(new Date(date))}</time></th>
+                  {forecasts.map((forecast, index) => {
+                    const day = forecast.get(date);
+                    return <td key={locations[index].name} className="px-2 py-2.5 tabular-nums sm:px-4">{day ? <><span className="text-stone-600">{day.low}°</span><span className="px-1 text-stone-400">/</span><strong>{day.high}°</strong></> : <span className="text-stone-500">Unavailable</span>}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ) : <p className="mt-3 rounded-xl bg-stone-50 p-3 text-sm text-stone-600">Extended forecast is temporarily unavailable. See the shorter forecast above if available.</p>}
+      <p className="mt-3 text-xs leading-relaxed text-stone-500">Ranges use available MET Norway model samples, not measured daily extrema. Missing or incomplete dates are omitted; actual conditions may differ.</p>
+    </section>
+  );
+}
+
+function SnowfallGuide() {
+  return (
+    <section aria-labelledby="snowfall-guide" className="rounded-2xl border border-blue-100 bg-white p-4 sm:p-6">
+      <div className="flex items-start gap-3">
+        <span aria-hidden="true" className="rounded-xl bg-blue-50 p-2 text-2xl">❄️</span>
+        <div>
+          <h2 id="snowfall-guide" className="font-display text-lg font-bold text-stone-900 sm:text-xl">Vaishno Devi snowfall time: winter travel guide</h2>
+          <p className="mt-1 text-sm leading-relaxed text-stone-600">Planning a trip to Bhawan in winter? Here is what to expect, without relying on guessed snowfall dates.</p>
+        </div>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl bg-stone-50 p-3">
+          <h3 className="text-sm font-bold text-stone-900">When does it snow?</h3>
+          <p className="mt-1 text-sm leading-relaxed text-stone-600">December and January are typical snowfall months according to the Shrine Board. Snow can occur in February too, but no date or accumulation is guaranteed.</p>
+        </div>
+        <div className="rounded-xl bg-stone-50 p-3">
+          <h3 className="text-sm font-bold text-stone-900">Katra or Bhawan?</h3>
+          <p className="mt-1 text-sm leading-relaxed text-stone-600">Bhawan and higher hill areas are colder than Katra. Rain in the base town does not rule out snow higher up. Check the two forecasts separately.</p>
+        </div>
+        <div className="rounded-xl bg-stone-50 p-3">
+          <h3 className="text-sm font-bold text-stone-900">Planning a winter Yatra</h3>
+          <p className="mt-1 text-sm leading-relaxed text-stone-600">Pack warm layers and footwear with grip. The second half of December and New Year holidays can mean longer queues. Follow official advisories and allow extra time.</p>
+        </div>
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-stone-600">Sources: <a href="https://www.maavaishnodevi.org/blog/climate-clothing" className="underline font-semibold text-saffron-800">Shrine Board climate guide</a>, <a href="https://www.maavaishnodevi.org/blog/yatra-registration" className="underline font-semibold text-saffron-800">registration guidance</a>, and <a href="https://timesofindia.indiatimes.com/city/jammu/fresh-snowfall-at-vaishno-devi-shrine-rains-in-jammu/articleshow/107313194.cms" className="underline font-semibold text-saffron-800">February 2024 snowfall report</a>.</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link href="/travel/packing-guide" className="rounded-full border border-stone-200 px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50">Winter packing guide →</Link>
+        <a href="https://www.maavaishnodevi.org/" className="rounded-full border border-stone-200 px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50">Official Shrine Board advisories →</a>
+      </div>
+    </section>
+  );
+}
+
 export default async function WeatherPage() {
   const locations = await getWeather();
 
@@ -224,7 +298,7 @@ export default async function WeatherPage() {
           Vaishno Devi Weather Today
         </h1>
         <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-stone-700 sm:text-base">
-          Check the temperature and 3-day forecast for Katra and Bhawan. Use the seasonal guide to find the best time to visit Vaishno Devi.
+          Check the temperature and 3-day forecast for Katra and Bhawan, plus an extended outlook up to 10 days. Use the seasonal guide to find the best time to visit Vaishno Devi.
         </p>
       </header>
 
@@ -246,6 +320,11 @@ export default async function WeatherPage() {
             <a className="font-semibold text-saffron-800 underline" href="https://www.maavaishnodevi.org/">official Shrine Board advisories</a>.
           </p>
         </section>
+
+        <div className="space-y-5">
+          <ExtendedForecast locations={locations} />
+          <SnowfallGuide />
+        </div>
 
         {/* Altitude notice */}
         <div className="bg-saffron-50 border border-saffron-200 rounded-2xl px-6 py-4 flex gap-3 items-start">
@@ -347,7 +426,7 @@ export default async function WeatherPage() {
                       <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         row.snow === "Heavy" ? "bg-stone-200 text-stone-700" :
                         row.snow === "Moderate" ? "bg-stone-100 text-stone-600" :
-                        row.snow === "Light" ? "bg-blue-50 text-blue-700" :
+                        (row.snow === "Light" || row.snow === "Possible") ? "bg-blue-50 text-blue-700" :
                         "bg-saffron-50 text-saffron-700"
                       }`}>
                         {row.snow}
@@ -365,7 +444,7 @@ export default async function WeatherPage() {
         <div className="bg-stone-900 text-white rounded-3xl p-8 text-center space-y-4">
           <h3 className="text-xl font-bold font-display">🌤️ Best Months to Visit</h3>
           <p className="text-stone-300 text-sm max-w-lg mx-auto leading-relaxed">
-            <strong className="text-saffron-400">March–May</strong> and <strong className="text-saffron-400">September–November</strong> offer the most comfortable trekking conditions. If you want lowest crowds, visit in <strong className="text-gold-400">January or February</strong>.
+            <strong className="text-saffron-400">March–May</strong> and <strong className="text-saffron-400">September–November</strong> offer the most comfortable trekking conditions. For a quieter visit, consider <strong className="text-gold-400">January or February</strong> outside holiday peaks, subject to weather and official advisories.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link href="/travel/packing-guide" className="inline-block px-6 py-2.5 bg-saffron-700 hover:bg-saffron-800 text-white text-xs font-bold rounded-full shadow-md transition-all duration-300">

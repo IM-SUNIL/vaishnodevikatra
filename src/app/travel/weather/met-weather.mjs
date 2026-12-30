@@ -59,6 +59,24 @@ export function parseMetWeather(payload, location, now = Date.now()) {
     };
   });
   if (forecastDays.some(day => !day)) return null;
+
+  // The global model extends up to ten days, using six-hourly samples
+  // later in the forecast. Do not manufacture days outside its coverage
+  // or present sparse/partial dates as full-day temperature ranges.
+  const extendedDays = Array.from({ length: 7 }, (_, i) => {
+    const date = indiaDay(now + (i + 3) * 24 * HOUR);
+    const day = points.filter(point => indiaDay(point.time) === date);
+    const times = [...new Set(day.map(point => point.time))];
+    const midnight = Date.parse(date + "T00:00:00+05:30");
+    if (times.length < 4 || times[0] - midnight > 6 * HOUR ||
+      times.at(-1) - midnight < 18 * HOUR ||
+      times.some((time, index) => index > 0 && time - times[index - 1] > 6 * HOUR)) return null;
+    return {
+      date,
+      high: ROUND(Math.max(...day.map(point => point.temp))),
+      low: ROUND(Math.min(...day.map(point => point.temp))),
+    };
+  }).filter(Boolean);
   return {
     provider: "met", elevation: location.elevation,
     temperature: ROUND(current.temp),
@@ -70,6 +88,7 @@ export function parseMetWeather(payload, location, now = Date.now()) {
     validAt: new Date(current.time).toISOString(),
     updatedAt: new Date(updatedAt).toISOString(),
     forecastDays,
+    extendedDays,
   };
 }
 

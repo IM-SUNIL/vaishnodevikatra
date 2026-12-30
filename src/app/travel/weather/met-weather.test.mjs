@@ -78,3 +78,33 @@ test("India-local day rollover is used rather than UTC date", () => {
   const weather = parseMetWeather(fixture(bhawan, 7.6), bhawan, now);
   assert.equal(weather.forecastDays[0].date, "2026-12-29");
 });
+
+test("extended outlook uses up to seven additional local dates without extra calls", () => {
+  const payload = fixture(bhawan, 7.6);
+  const series = payload.properties.timeseries;
+  const last = Date.parse(series.at(-1).time);
+  for (let i = 1; i <= 28; i++) {
+    series.push({
+      time: new Date(last + i * 6 * HOUR).toISOString(),
+      data: { instant: { details: { air_temperature: i % 4 - 3 } },
+        next_6_hours: { summary: { symbol_code: "cloudy" } } },
+    });
+  }
+  const weather = parseMetWeather(payload, bhawan, NOW);
+  assert.equal(weather.forecastDays.length, 3);
+  assert.deepEqual(weather.extendedDays.map(d => d.date),
+    ["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06"]);
+  assert.equal(weather.extendedDays[0].high, 7.6);
+  assert(weather.extendedDays.slice(1).every(d => d.high === 0 && d.low === -3));
+});
+
+test("incomplete or duplicate medium-range samples never fabricate a full day", () => {
+  const payload = fixture(katra, 12);
+  const firstFuture = "2026-12-31T00:00:00Z";
+  payload.properties.timeseries = payload.properties.timeseries.filter(p => p.time < firstFuture);
+  const sample = (time) => ({ time, data: { instant: { details: { air_temperature: 1 } } } });
+  payload.properties.timeseries.push(...Array(4).fill(sample(firstFuture)), sample("2026-12-31T06:00:00Z"), sample("2026-12-31T18:00:00Z"));
+  const weather = parseMetWeather(payload, katra, NOW);
+  assert.equal(weather.forecastDays.length, 3);
+  assert.deepEqual(weather.extendedDays, []);
+});
