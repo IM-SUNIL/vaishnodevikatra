@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { shrineContacts } from "@/lib/shrine-contact.mjs";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -126,16 +127,18 @@ export default function Footer() {
               <p className="flex items-center gap-2.5">
                 <span className="text-saffron-500">📞</span>
                 <span>
-                  <strong>Enquiry Counter:</strong><br />
-                  +91-1991-234000, 232002
+                  <strong>Shrine Board 24-hour helpline:</strong><br />
+                  <a href={shrineContacts.tollFree.href} className="underline hover:text-saffron-400">{shrineContacts.tollFree.value}</a>
+                  <br />
+                  <a href={shrineContacts.callCentre.href} className="underline hover:text-saffron-400">{shrineContacts.callCentre.value}</a>
                 </span>
               </p>
               <p className="flex items-center gap-2.5">
                 <span className="text-saffron-500">✉️</span>
                 <span>
-                  <strong>Official Email Address:</strong><br />
-                  <a href="mailto:dyceo@maavaishnodevi.net" className="hover:text-saffron-400 transition-colors underline">
-                    dyceo@maavaishnodevi.net
+                  <strong>Board Enquiry &amp; Reservation Email:</strong><br />
+                  <a href={shrineContacts.enquiriesEmail.href} className="hover:text-saffron-400 transition-colors underline">
+                    {shrineContacts.enquiriesEmail.value}
                   </a>
                 </span>
               </p>

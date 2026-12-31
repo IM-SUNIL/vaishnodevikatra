@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { shrineContacts } from "@/lib/shrine-contact.mjs";
 import Image from "next/image";
 import FAQAccordion from "@/components/FAQAccordion";
 import NoticeBox from "@/components/NoticeBox";
@@ -44,7 +45,7 @@ function RFIDCounterGuide() {
       <p className="mt-3 text-xs leading-relaxed text-stone-600">Carry valid photo ID and the confirmed booking slip if registered online. Check operating hours and pickup availability directly with the Board before travelling. Sources: <a href={officialPortal} className="font-semibold text-saffron-800 underline">official booking portal</a> and <a href={registrationGuide} className="font-semibold text-saffron-800 underline">Yatra registration guidance</a>.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <a href={officialPortal} className="rounded-full bg-crimson-700 px-4 py-2 text-sm font-semibold text-white hover:bg-crimson-800">Register on official portal →</a>
-        <a href="tel:18001807212" className="rounded-full border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-800">Board helpline: 1800 180 7212</a>
+        <a href={shrineContacts.tollFree.href} className="rounded-full border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-800">Board helpline: {shrineContacts.tollFree.value}</a>
       </div>
       <p className="mt-3 text-xs text-stone-500">Independent travel guide. Only the Shrine Board can issue the Yatra Access Card.</p>
     </section>

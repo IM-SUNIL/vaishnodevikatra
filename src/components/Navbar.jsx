@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { shrineContacts } from "@/lib/shrine-contact.mjs";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
@@ -89,13 +90,14 @@ function Navigation({ pathname, scrolled }) {
               rel="noopener noreferrer"
               className="hidden md:inline hover:underline"
             >
-              Chat With Us
+              Shrine Board Website
             </a>
             <a
-              href="tel:18001805222"
+              href={shrineContacts.tollFree.href}
+              aria-label={`Call official Shrine Board helpline ${shrineContacts.tollFree.value}`}
               className="bg-crimson-900 hover:bg-crimson-950 px-2 md:px-3 py-1 rounded font-bold hover:underline flex items-center gap-1.5 border border-crimson-850/50"
             >
-              <span className="text-[10px] md:text-xs">📞</span> <span className="text-[9px] md:text-xs">1800-180-5222</span>
+              <span className="text-[10px] md:text-xs">📞</span> <span className="text-[9px] md:text-xs">{shrineContacts.tollFree.value}</span>
             </a>
           </div>
         </div>
@@ -609,8 +611,8 @@ function Navigation({ pathname, scrolled }) {
                 Official Shrine Board Site
               </a>
               <div className="mt-4 text-center">
-                <a href="tel:01991234000" className="text-xs font-semibold text-stone-500 hover:text-stone-800">
-                  📞 Help: +91-1991-234000
+                <a href={shrineContacts.tollFree.href} className="text-xs font-semibold text-stone-500 hover:text-stone-800">
+                  📞 Shrine Board help: {shrineContacts.tollFree.value}
                 </a>
               </div>
             </div>

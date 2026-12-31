@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { shrineContacts } from "@/lib/shrine-contact.mjs";
 import Image from "next/image";
 import FAQAccordion from "@/components/FAQAccordion";
 import NoticeBox from "@/components/NoticeBox";
@@ -25,7 +26,7 @@ export default function PalkiPonyPage() {
     },
     {
       question: "How do I report overcharging or bad behavior?",
-      answer: "Note down the registration number printed on the brass token/card of the service provider. Report immediately to the nearest Shrine Board Enforcement/Police post, or call the central helpline at +91-1991-234000.",
+      answer: `Note down the registration number printed on the brass token/card of the service provider. Report immediately to the nearest Shrine Board Enforcement/Police post, or call the official Shrine Board helpline at ${shrineContacts.tollFree.value}.`,
     }
   ];
 
