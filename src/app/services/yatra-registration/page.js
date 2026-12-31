@@ -4,10 +4,52 @@ import Image from "next/image";
 import FAQAccordion from "@/components/FAQAccordion";
 import NoticeBox from "@/components/NoticeBox";
 
+const title = "Vaishno Devi Yatra RFID Registration Guide | Card & Parchi";
+const description = "How to get a free Vaishno Devi RFID card or yatra parchi: online registration, Katra and Jammu collection counters, documents and checkpoint rules.";
+const canonical = "https://vaishnodevikatra.in/services/yatra-registration";
+const officialPortal = "https://online.maavaishnodevi.org/";
+const registrationGuide = "https://www.maavaishnodevi.org/blog/yatra-registration";
+
 export const metadata = {
-  title: "Yatra RFID Registration Guide - Shri Mata Vaishno Devi Yatra",
-  description: "Official guide on securing the mandatory RFID Yatra Access Card for Shri Mata Vaishno Devi Yatra. Learn about online bookings, offline counter locations in Katra, rules, and timings.",
+  title: { absolute: title },
+  description,
+  alternates: { canonical },
+  openGraph: { title, description, url: canonical, type: "article", locale: "en_IN" },
+  twitter: { card: "summary", title, description },
 };
+
+const collectionPoints = [
+  { label: "Arriving by train", icon: "🚆", locations: "Katra Railway Station", note: "Collect your online-booked RFID card at the listed station counter before the trek." },
+  { label: "Arriving by bus or car", icon: "🚌", locations: "Katra Bus Stand, Counter No. 02 or Niharika Complex", note: "Use the official registration counter at Bus Stand for fresh walk-in registration, subject to availability." },
+  { label: "Arriving through Jammu", icon: "✈️", locations: "Jammu Airport or Vaishnavi Dham, Jammu", note: "These counters are listed for collection against an online booking slip." },
+  { label: "Starting at Tarakote / helipad", icon: "🥾", locations: "Tarakote or Serli Helipad", note: "Both appear on the Board's list of online-booking RFID collection points." },
+];
+
+function RFIDCounterGuide() {
+  return (
+    <section id="rfid-counters" aria-labelledby="rfid-counter-title" className="scroll-mt-28 rounded-3xl border border-saffron-200 bg-white p-4 shadow-xs sm:p-6">
+      <p className="text-xs font-bold uppercase tracking-widest text-saffron-800">Before you start your Yatra</p>
+      <h2 id="rfid-counter-title" className="mt-2 text-xl font-bold font-display text-stone-900">Where to collect your Vaishno Devi RFID card</h2>
+      <p className="mt-2 text-sm leading-relaxed text-stone-600">An online yatra parchi is not the physical card. Pick the collection point that matches how you arrive. The official portal lists these counters for pilgrims with an online booking slip.</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {collectionPoints.map(({ label, icon, locations, note }) => (
+          <article key={label} className="rounded-xl border border-stone-200 bg-stone-50 p-3">
+            <p className="text-xs font-semibold text-stone-600"><span aria-hidden="true">{icon} </span>{label}</p>
+            <h3 className="mt-1 text-sm font-bold text-stone-900">{locations}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-stone-600">{note}</p>
+          </article>
+        ))}
+      </div>
+      <p className="mt-4 rounded-xl bg-saffron-50 p-3 text-sm leading-relaxed text-stone-700"><strong>No online booking?</strong> Visit the main Yatra Registration Counter near Katra Bus Stand or YRC-II near the second bus stand on Udhampur Road. Registration is free; wait times depend on crowd and capacity.</p>
+      <p className="mt-3 text-xs leading-relaxed text-stone-600">Carry valid photo ID and the confirmed booking slip if registered online. Check operating hours and pickup availability directly with the Board before travelling. Sources: <a href={officialPortal} className="font-semibold text-saffron-800 underline">official booking portal</a> and <a href={registrationGuide} className="font-semibold text-saffron-800 underline">Yatra registration guidance</a>.</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <a href={officialPortal} className="rounded-full bg-crimson-700 px-4 py-2 text-sm font-semibold text-white hover:bg-crimson-800">Register on official portal →</a>
+        <a href="tel:18001807212" className="rounded-full border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-800">Board helpline: 1800 180 7212</a>
+      </div>
+      <p className="mt-3 text-xs text-stone-500">Independent travel guide. Only the Shrine Board can issue the Yatra Access Card.</p>
+    </section>
+  );
+}
 
 export default function YatraRegistrationPage() {
   const faqItems = [
@@ -17,11 +59,11 @@ export default function YatraRegistrationPage() {
     },
     {
       question: "Can I use a screenshot of the online registration slip as an RFID card?",
-      answer: "No. The online registration slip is only a booking confirmation. You must physically present this slip (either printed or on your phone) along with valid government ID proofs at one of the Katra counters to collect your physical RFID card.",
+      answer: "No. The online registration slip is only a booking confirmation. You must physically present this slip (either printed or on your phone) along with valid government ID proofs at an authorised counter in Katra or Jammu to collect your physical RFID card.",
     },
     {
       question: "What should I do if I lose my RFID card during the climb?",
-      answer: "If you lose your RFID card on the track, you must immediately report to the nearest Shrine Board assistance booth or police post (located at Banganga, Adhkuwari, Sanjichhat, or Bhawan). A replacement card will be issued after identity verification.",
+      answer: "Report the loss immediately to the nearest Shrine Board help point or police post and follow their instructions before proceeding. Do not buy or borrow a card from anyone.",
     },
     {
       question: "Is there any fee for registering offline at Katra counters?",
@@ -75,6 +117,7 @@ export default function YatraRegistrationPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column - Detailed Content */}
         <div className="lg:col-span-8 space-y-8">
+          <RFIDCounterGuide />
           {/* Summary Table */}
           <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-xs">
             <h3 className="text-lg font-bold text-stone-900 mb-4 font-display">
@@ -95,7 +138,7 @@ export default function YatraRegistrationPage() {
               </div>
               <div className="bg-stone-50 p-3 rounded-xl border border-stone-100">
                 <span className="block text-stone-400 font-bold mb-1">Booking Window</span>
-                <span className="font-extrabold text-stone-850">60 Days Advance</span>
+                <span className="font-extrabold text-stone-850">Check official portal</span>
               </div>
             </div>
           </div>
@@ -107,7 +150,7 @@ export default function YatraRegistrationPage() {
             </h3>
             <div className="space-y-4 text-stone-650 text-xs sm:text-sm leading-relaxed">
               <p>
-                To control the crowd density on the 12 km track and ensure the safety of all pilgrims, the Shri Mata Vaishno Devi Shrine Board has mandated **RFID (Radio Frequency Identification) cards** in place of the old paper slips.
+                To control the crowd density on the 12 km track and ensure the safety of all pilgrims, the Shri Mata Vaishno Devi Shrine Board has mandated RFID (Radio Frequency Identification) cards in place of the old paper slips.
               </p>
               <div className="space-y-3 pt-2">
                 <div className="flex gap-3">
@@ -121,14 +164,14 @@ export default function YatraRegistrationPage() {
                   <div className="w-6 h-6 rounded-full bg-saffron-100 text-saffron-700 font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">2</div>
                   <div>
                     <strong className="text-stone-900 block mb-0.5">Katra Counter Collection</strong>
-                    Upon reaching Katra, proceed to one of the RFID counters. Present your printed/digital online slip along with original photo ID cards. The counter officer will scan your slip and hand over your physical RFID card.
+                    Go to an authorised RFID collection point in Katra or Jammu. Present your online booking slip and valid identity proof as required, then collect your physical RFID card.
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <div className="w-6 h-6 rounded-full bg-saffron-100 text-saffron-700 font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">3</div>
                   <div>
                     <strong className="text-stone-900 block mb-0.5">Check-in at Banganga</strong>
-                    The card has an embedded chip. Walk through the automated scanner gates at the Banganga checkpoint to log your yatra commencement.
+                    Follow the checkpoint directions. The Board’s registration guidance specifies crossing the first Banganga checkpoint within six hours of card issue; confirm the requirement for your route at the counter.
                   </div>
                 </div>
               </div>
@@ -141,16 +184,16 @@ export default function YatraRegistrationPage() {
               Required Documents
             </h3>
             <ul className="list-disc list-inside text-stone-650 text-xs sm:text-sm space-y-2 leading-relaxed">
-              <li>**Original Photo ID Card** (Aadhaar Card, Voter ID, Passport, Driving License, or Pan Card) for every registering pilgrim.</li>
+              <li>Valid photo identity proof for each registering pilgrim. Check the official portal for accepted documents.</li>
               <li>A printout or digital screenshot of the online booking reservation voucher.</li>
-              <li>For foreign nationals: Valid Passport and visa documents are strictly required.</li>
+              <li>International visitors should carry their passport and applicable travel documents and confirm registration requirements with the Board.</li>
             </ul>
           </div>
 
           {/* Rules & Warnings */}
           <NoticeBox type="red" title="Critical Rules and Return Mandate">
             <p className="text-xs leading-relaxed">
-              The RFID card is Shrine Board property and **MUST be returned at the checkout counters** (located at the Katra Railway Station, Katra Bus Stand, or Banganga checkpost) immediately upon completion of your descend. Failure to return the card or losing it without notice may attract fines. The card must be worn around the neck at all times.
+              Keep your own RFID card with you throughout the Yatra. Follow the Shrine Board’s instructions for returning the card after your pilgrimage, and report a lost card to staff immediately.
             </p>
           </NoticeBox>
 
@@ -168,27 +211,10 @@ export default function YatraRegistrationPage() {
         {/* Right Column - Sidebars */}
         <div className="lg:col-span-4 space-y-8">
           {/* Quick Counter Info */}
-          <div className="bg-stone-900 text-white rounded-3xl p-6 shadow-md space-y-4">
-            <h4 className="text-lg font-bold font-display text-gradient-gold">
-              Offline Counter Locations
-            </h4>
-            <p className="text-xs text-stone-300 leading-relaxed">
-              If you did not book online, you can get registered directly in Katra at:
-            </p>
-            <div className="space-y-3 text-xs">
-              <div className="border-l-2 border-saffron-500 pl-3">
-                <strong className="block text-stone-200">Katra Railway Station</strong>
-                Open 24 hours. Located at the main lobby area.
-              </div>
-              <div className="border-l-2 border-saffron-500 pl-3">
-                <strong className="block text-stone-200">Central Bus Stand, Katra</strong>
-                Open from 05:00 AM to 10:00 PM. Counters 1-4.
-              </div>
-              <div className="border-l-2 border-saffron-500 pl-3">
-                <strong className="block text-stone-200">Niharika Complex</strong>
-                Near the main Shrine Board head office.
-              </div>
-            </div>
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-3">
+            <h4 className="text-lg font-bold font-display text-stone-900">RFID collection points</h4>
+            <p className="text-xs text-stone-600 leading-relaxed">Arriving by train, road or flight? Find the authorised counter before starting your trek.</p>
+            <a href="#rfid-counters" className="inline-block text-sm font-semibold text-saffron-800 underline">See counter guide ↑</a>
           </div>
 
           {/* Tips sidebar */}
@@ -198,10 +224,10 @@ export default function YatraRegistrationPage() {
             </h4>
             <div className="space-y-3 text-xs leading-relaxed text-stone-600">
               <p>
-                💡 **Register Early**: The online slot allocation opens exactly 60 days in advance. Registering online saves you hours standing in queues at the Katra Railway station.
+                💡 Register early: check availability on the official portal. Online registration still requires you to collect the RFID card in person; queues can occur during busy periods.
               </p>
               <p>
-                💡 **Wear it Visibly**: Keep the RFID card outside your jacket/apparel so that it can be automatically scanned by track checkpoints.
+                💡 Wear it visibly: Keep the RFID card outside your jacket/apparel so that it can be automatically scanned by track checkpoints.
               </p>
             </div>
           </div>
@@ -218,7 +244,7 @@ export default function YatraRegistrationPage() {
             Book Your Yatra Registration Slot Online
           </h3>
           <p className="text-xs md:text-sm text-stone-600 max-w-2xl mx-auto leading-relaxed">
-            Avoid long queues at Katra bus and railway stations. Get registered for free on the official Shrine Board portal.
+            Register for free on the official Shrine Board portal and collect the RFID Access Card before the trek.
           </p>
           <div className="pt-2">
             <a

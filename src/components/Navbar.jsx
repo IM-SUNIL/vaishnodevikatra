@@ -116,7 +116,7 @@ function Navigation({ pathname, scrolled }) {
             <div className="w-12 h-12 relative overflow-hidden rounded-full border border-stone-200/60 bg-white transition-transform duration-300 group-hover:scale-105 shadow-xs flex-shrink-0">
               <Image
                 src="/finallogo.png"
-                alt="Mata Vaishno Devi Shrine Logo"
+                alt="Mata Vaishno Devi Guide Logo"
                 fill
                 sizes="48px"
                 className="object-contain p-1"
@@ -128,7 +128,7 @@ function Navigation({ pathname, scrolled }) {
                 MATA VAISHNO DEVI
               </div>
               <div className="text-[10px] md:text-xs text-stone-500 uppercase tracking-widest font-semibold leading-none">
-                Official Pilgrim Guide
+                Independent Pilgrim Guide
               </div>
             </div>
           </Link>
@@ -420,7 +420,7 @@ function Navigation({ pathname, scrolled }) {
               <div className="w-6 h-6 relative overflow-hidden rounded-full border border-stone-200 bg-white flex-shrink-0">
                 <Image
                   src="/finallogo.png"
-                  alt="Mata Vaishno Devi Shrine Logo"
+                  alt="Mata Vaishno Devi Guide Logo"
                   fill
                   sizes="24px"
                   className="object-contain p-0.5"
