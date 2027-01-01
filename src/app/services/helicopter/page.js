@@ -107,7 +107,7 @@ export default function HelicopterBookingPage() {
             </h3>
             <div className="space-y-4 text-stone-650 text-xs sm:text-sm leading-relaxed">
               <p>
-                Two authorized helicopter operators (Global Vectra and Himalayan Heli) manage services on behalf of the Shrine Board. Online tickets open exactly 60 days in advance at 12:00 AM IST.
+                Two authorized helicopter operators (Global Vectra and Himalayan Heli) manage services on behalf of the Shrine Board. For dates from February 2027, the Shrine Board announced daily online quotas at 10:00 AM IST, 60 days ahead. Check the official portal for the release and availability of your specific helicopter sector.
               </p>
               <div className="space-y-3 pt-2">
                 <div className="flex gap-3">

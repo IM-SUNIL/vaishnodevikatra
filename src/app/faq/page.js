@@ -97,7 +97,7 @@ export default function FAQPage() {
     },
     {
       question: "How many days in advance should I book room and helicopter slots?",
-      answer: "Online booking windows open exactly 60 days in advance at midnight on the official Shrine Board portal. Due to heavy demand, helicopter tickets, Atka Aarti slots, and room bookings across Katra and Bhawan sell out almost immediately. It is highly recommended to log in and book early.",
+      answer: "For visit dates from February 2027, the Shrine Board announced daily online quota releases at 10:00 AM IST, 60 days ahead. Check the official portal for the release and availability of your specific helicopter ticket, Atka Aarti slot or room booking in Katra and Bhawan. Advance booking is recommended.",
     },
     {
       question: "What is the cancellation policy for official bookings?",

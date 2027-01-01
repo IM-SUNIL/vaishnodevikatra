@@ -6,26 +6,26 @@ import NoticeBox from "@/components/NoticeBox";
 
 export const metadata = {
   title: "Room & Accommodation Booking Guide - Shri Mata Vaishno Devi Yatra",
-  description: "Official guide on booking rooms, guest houses, and free dormitories managed by the Shrine Board at Katra, Adhkuwari, Sanjichhat, and Bhawan.",
+  description: "Independent guide to Vaishno Devi room booking, Shrine Board guest houses, paid dormitories and free rest halls in Katra, Adhkuwari, Sanjichhat and Bhawan.",
 };
 
 export default function RoomBookingPage() {
   const faqItems = [
     {
       question: "Are lockers/cloakrooms available in Shrine Board rooms?",
-      answer: "No lockers are inside the dormitories, but standard guest rooms have lock systems. For luggage storage, the Shrine Board provides dedicated free cloakrooms at all main stations.",
+      answer: "The Shrine Board lists free cloakrooms at its accommodation units. Ask the reception about luggage storage and locker facilities at your chosen property.",
     },
     {
       question: "Can I book a room on arrival (spot booking)?",
-      answer: "Yes, spot/offline booking is subject to availability and can be checked at the Niharika Complex (Katra) or the Enquiry counters at Adhkuwari and Bhawan. However, rooms are almost always sold out during peak seasons, so online booking is strongly advised.",
+      answer: "Yes, subject to availability. Ask at the reception of the guest house or the Enquiry and Reservation counter at Niharika Complex in Katra. Advance booking is advisable, especially on weekends and holidays.",
     },
     {
-      question: "Is blankets and drinking water provided in dormitories?",
-      answer: "Yes, the Shrine Board provides clean blankets, mattresses, and purified drinking water facilities free of cost to all dormitory occupants.",
+      question: "Are blankets and drinking water provided in dormitories?",
+      answer: "The Board lists blanket stores near its free accommodation halls. Confirm bedding and other facilities for your selected paid dormitory at the reception.",
     },
     {
       question: "Can unmarried couples book a room together?",
-      answer: "Shrine Board rules permit families and married couples. Proof of marriage or family relationship may be requested at check-in counters.",
+      answer: "Check the current accommodation terms and ID requirements with the Shrine Board before booking; eligibility can depend on the room and booking conditions.",
     }
   ];
 
@@ -86,38 +86,36 @@ export default function RoomBookingPage() {
                   <tr className="border-b border-stone-200 text-stone-400 font-bold">
                     <th className="py-2">Location</th>
                     <th className="py-2">Type</th>
-                    <th className="py-2">Price Range</th>
-                    <th className="py-2">Locker / Bath</th>
+                    <th className="py-2">Published tariff examples</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100 font-semibold text-stone-850">
                   <tr>
                     <td className="py-3 text-stone-900 font-bold">Katra Base Camp</td>
                     <td className="py-3">Dormitories / AC Rooms / Suites</td>
-                    <td className="py-3 text-saffron-700">₹150 - ₹2,000</td>
-                    <td className="py-3">Shared / Private</td>
+                    <td className="py-3 text-saffron-700">₹150/bed; ₹2,200 double AC at Niharika</td>
                   </tr>
                   <tr>
                     <td className="py-3 text-stone-900 font-bold">Adhkuwari (Midpoint)</td>
                     <td className="py-3">Dormitories & Double Rooms</td>
-                    <td className="py-3 text-saffron-700">₹150 - ₹1,000</td>
-                    <td className="py-3">Shared / Private</td>
+                    <td className="py-3 text-saffron-700">₹150/bed; ₹800 double room</td>
                   </tr>
                   <tr>
                     <td className="py-3 text-stone-900 font-bold">Sanjichhat</td>
                     <td className="py-3">Dormitory Beds & Double Rooms</td>
-                    <td className="py-3 text-saffron-700">₹150 - ₹800</td>
-                    <td className="py-3">Shared</td>
+                    <td className="py-3 text-saffron-700">₹150/bed; ₹1,200 double room</td>
                   </tr>
                   <tr>
                     <td className="py-3 text-stone-900 font-bold">Bhawan (Main Shrine)</td>
-                    <td className="py-3">Rooms, Suites, Free Hall Shelter</td>
-                    <td className="py-3 text-saffron-700">Free - ₹2,500</td>
-                    <td className="py-3">Shared / Private</td>
+                    <td className="py-3">Rooms / Huts / Paid Dormitory Beds</td>
+                    <td className="py-3 text-saffron-700">₹150/bed; ₹2,400 double room in main complex</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p className="mt-3 text-xs text-stone-600 leading-relaxed">
+              Examples from the <a href="https://www.maavaishnodevi.org/blog/rented-accomodation" className="text-crimson-700 underline" target="_blank" rel="noopener noreferrer">Shrine Board tariff guide</a>, not live prices. Confirm current rates, room facilities and availability on the official booking portal for your dates. Free rest halls are separate from these paid rooms and dormitory beds.
+            </p>
           </div>
 
           {/* Booking Walkthrough */}
@@ -127,7 +125,7 @@ export default function RoomBookingPage() {
             </h3>
             <div className="space-y-4 text-stone-650 text-xs sm:text-sm leading-relaxed">
               <p>
-                Online accommodation can be booked exactly **60 days in advance** at midnight (12:00 AM IST) on the official Shrine Board portal.
+                For visit dates from February 2027, the <a href="https://www.maavaishnodevi.org/" className="text-crimson-700 underline" target="_blank" rel="noopener noreferrer">Shrine Board&apos;s quota notice</a> announces daily online releases at <strong>10:00 AM IST, 60 days ahead</strong>. Check your specific date and room category on the <a href="https://online.maavaishnodevi.org/#/login" className="text-crimson-700 underline" target="_blank" rel="noopener noreferrer">official booking portal</a>; a quota release does not guarantee room availability.
               </p>
               <div className="space-y-3 pt-2">
                 <div className="flex gap-3">
@@ -141,7 +139,7 @@ export default function RoomBookingPage() {
                   <div className="w-6 h-6 rounded-full bg-saffron-100 text-saffron-700 font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">2</div>
                   <div>
                     <strong className="text-stone-900 block mb-0.5">Choose Location & Date</strong>
-                    Navigate to &quot;Accommodation&quot;, select the location (Katra, Adhkuwari, or Bhawan), select your date, and select the room type.
+                    Navigate to &quot;Accommodation&quot;, select the available location (such as Katra, Adhkuwari, Sanjichhat or Bhawan), select your date, and select the room type.
                   </div>
                 </div>
                 <div className="flex gap-3">
@@ -162,7 +160,7 @@ export default function RoomBookingPage() {
             </h3>
             <ul className="list-disc list-inside text-stone-650 text-xs sm:text-sm space-y-2 leading-relaxed">
               <li>Printout of the Accommodation Booking Voucher.</li>
-              <li>**Matching Original Photo ID Proof** used during the booking (Aadhaar Card, Passport, etc.).</li>
+              <li><strong>Matching original photo ID</strong> used during the booking (Aadhaar Card, Passport, etc.).</li>
               <li>Check-in is permitted only for the pilgrims whose names are printed on the slip.</li>
             </ul>
           </div>
@@ -173,7 +171,7 @@ export default function RoomBookingPage() {
               Cancellation & Refund Policy
             </h3>
             <p className="text-stone-650 text-xs sm:text-sm leading-relaxed">
-              You can cancel room bookings online up to **48 hours prior** to the check-in time. A cancellation fee of **33%** is deducted. No refund is issued if cancelled within 48 hours of check-in, or in case of a no-show. Refunds are processed back to the original source in 7-10 days.
+              Check the accommodation-specific cancellation deadline, deductions and refund terms in your booking confirmation or the official Shrine Board portal. Do not assume the helicopter refund rules apply to room reservations. For assistance, use the Board’s enquiry and reservation contact listed in its room reservations guide.
             </p>
           </div>
 
@@ -195,14 +193,19 @@ export default function RoomBookingPage() {
             <h4 className="text-lg font-bold font-display text-gradient-gold">
               Popular Guest Houses
             </h4>
+            <a href="https://www.maavaishnodevi.org/blog/room-reservations" className="text-xs text-saffron-200 underline" target="_blank" rel="noopener noreferrer">Shrine Board room reservations guide</a>
             <div className="space-y-3 text-xs">
               <div className="border-l-2 border-saffron-500 pl-3">
                 <strong className="block text-stone-200">Niharika Complex (Katra)</strong>
                 Budget double rooms, deluxe suites, and dormitories. Near bus stand.
               </div>
               <div className="border-l-2 border-saffron-500 pl-3">
-                <strong className="block text-stone-200">Shakti Bhawan (Bhawan)</strong>
-                Located near the main temple exit gate. Double rooms.
+                <strong className="block text-stone-200">Shakti Bhawan (Katra)</strong>
+                Dormitory accommodation and the reservation counter at Niharika Complex near the bus stand.
+              </div>
+              <div className="border-l-2 border-saffron-500 pl-3">
+                <strong className="block text-stone-200">SMVD Cottages (Katra)</strong>
+                The Board has announced online bookings for this additional accommodation. Check its portal for dates and room rates.
               </div>
               <div className="border-l-2 border-saffron-500 pl-3">
                 <strong className="block text-stone-200">Saraswati Dham (Jammu)</strong>
@@ -214,7 +217,7 @@ export default function RoomBookingPage() {
           {/* Note */}
           <NoticeBox type="gold" title="Free Accommodations">
             <p className="text-[11px] leading-relaxed">
-              For pilgrims on a budget, the Shrine Board provides free spacious halls at Bhawan and Adhkuwari where you can rest. Clean toilets and free blanket counters are located adjacent to these halls.
+              The <a href="https://maavaishnodevi.org/blog/free-accomodation" className="underline" target="_blank" rel="noopener noreferrer">Shrine Board lists free rest halls</a> at Adhkuwari, Sanjichhat and Bhawan on a first-come, first-served basis. They are not reserved beds; paid dormitories are a separate option. During busy periods the Board may also provide free accommodation at Katra&apos;s Niharika Complex.
             </p>
           </NoticeBox>
         </div>
