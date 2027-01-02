@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LocalEnquiry from "@/components/LocalEnquiry";
 
 export const metadata = {
   title: "How to Reach Vaishno Devi Katra — Train, Flight, Road & Distance Guide",
@@ -249,6 +250,8 @@ export default function HowToReachPage() {
             ))}
           </div>
         </div>
+
+        <LocalEnquiry service="guide" />
 
         {/* CTA */}
         <div className="text-center space-y-4 pt-4">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import FAQAccordion from "@/components/FAQAccordion";
 import NoticeBox from "@/components/NoticeBox";
+import LocalEnquiry from "@/components/LocalEnquiry";
 
 export const metadata = {
   title: "Room & Accommodation Booking Guide - Shri Mata Vaishno Devi Yatra",
@@ -220,6 +221,7 @@ export default function RoomBookingPage() {
               The <a href="https://maavaishnodevi.org/blog/free-accomodation" className="underline" target="_blank" rel="noopener noreferrer">Shrine Board lists free rest halls</a> at Adhkuwari, Sanjichhat and Bhawan on a first-come, first-served basis. They are not reserved beds; paid dormitories are a separate option. During busy periods the Board may also provide free accommodation at Katra&apos;s Niharika Complex.
             </p>
           </NoticeBox>
+          <LocalEnquiry service="hotel" />
         </div>
       </div>
 

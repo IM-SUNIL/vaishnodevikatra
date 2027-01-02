@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import YatraNotice from "@/components/YatraNotice";
+import LocalEnquiry from "@/components/LocalEnquiry";
 import Timeline from "@/components/Timeline";
 import HeroSlider from "@/components/HeroSlider";
 import YoutubePopup from "@/components/YoutubePopup";
@@ -303,6 +304,15 @@ export default function Home() {
             <p className="text-xs text-stone-500 leading-relaxed">Vaishno Devi yatra parchi (RFID card) is <strong>free</strong> and mandatory for all pilgrims. Register online or collect at Katra counters before the trek starts.</p>
             <Link href="/services/yatra-registration" className="text-[10px] font-bold text-saffron-600 hover:underline mt-2 block">Get Yatra Parchi →</Link>
           </div>
+        </div>
+      </section>
+
+      {/* Optional private travel assistance, separate from official services */}
+      <section className="mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 md:pb-10 lg:px-8" aria-labelledby="local-help-heading">
+        <h2 id="local-help-heading" className="mb-3 text-xl font-bold text-stone-950 font-display">Plan your stay &amp; journey in Katra</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <LocalEnquiry service="guide" />
+          <LocalEnquiry service="hotel" />
         </div>
       </section>
 

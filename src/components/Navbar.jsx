@@ -52,6 +52,8 @@ function Navigation({ pathname, scrolled }) {
     { name: "Yatra Status", href: "/travel/yatra-status" },
     { name: "Weather Guide", href: "/travel/weather" },
     { name: "Packing Guide", href: "/travel/packing-guide" },
+    { name: "Local Travel Guide", href: "/travel/local-guide" },
+    { name: "Private Hotels in Katra", href: "/travel/hotels" },
   ];
 
   const bookingLinks = [
