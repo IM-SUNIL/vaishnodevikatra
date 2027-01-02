@@ -4,26 +4,28 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { localServices } from "@/lib/local-enquiry.mjs";
-import { claimBookingPrompt } from "@/lib/booking-prompt.mjs";
+import { claimBookingPrompt, shouldShowBookingPrompt } from "@/lib/booking-prompt.mjs";
 
 let shownInMemory = false;
 
-function FirstVisitPrompt() {
+function BookingPrompt({ pathname }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (shownInMemory) return;
+      const alreadyShown = shownInMemory;
       let firstVisit = null;
-      for (const name of ["localStorage", "sessionStorage"]) {
-        try { firstVisit = claimBookingPrompt(window[name]); } catch { /* Storage may be blocked. */ }
-        if (firstVisit !== null) break;
+      if (!alreadyShown) {
+        for (const name of ["localStorage", "sessionStorage"]) {
+          try { firstVisit = claimBookingPrompt(window[name]); } catch { /* Storage may be blocked. */ }
+          if (firstVisit !== null) break;
+        }
+        shownInMemory = true;
       }
-      shownInMemory = true;
-      if (firstVisit !== false) setOpen(true);
+      if (shouldShowBookingPrompt(pathname, alreadyShown, firstVisit)) setOpen(true);
     }, 300);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -55,5 +57,5 @@ function FirstVisitPrompt() {
 
 export default function LocalBookingPopup() {
   const pathname = usePathname();
-  return <FirstVisitPrompt key={pathname} />;
+  return <BookingPrompt key={pathname} pathname={pathname} />;
 }
