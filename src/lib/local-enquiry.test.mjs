@@ -28,3 +28,9 @@ test("taxi, guide, and hotel forms populate the same WhatsApp contact without in
   assert.match(new URL(localWhatsAppUrl("hotel", {checkin:"2027-01-12", checkout:"2027-01-13"})).searchParams.get("text"), /Check-out date: 2027-01-13/);
   for (const service of ["guide", "taxi", "hotel"]) assert.equal(new URL(localWhatsAppUrl(service)).pathname, "/919797698088");
 });
+
+test("booking CTA labels distinguish travel guide, local taxi and hotel", () => {
+  assert.equal(localServices.guide.booking, "Book Travel Guide");
+  assert.equal(localServices.taxi.booking, "Book Local Taxi");
+  assert.equal(localServices.hotel.booking, "Book Local Hotel");
+});
