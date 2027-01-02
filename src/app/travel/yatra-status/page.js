@@ -16,23 +16,23 @@ export const metadata = {
 };
 
 export default async function YatraStatus() {
-  const { closed, date, headline, message, report } = await getYatraStatus();
+  const { closed, today, headline, message, report } = await getYatraStatus();
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
       <header className="relative isolate overflow-hidden rounded-3xl bg-stone-900 px-6 pt-24 pb-24 text-white sm:px-14 sm:pt-36">
         <Image src="/vaishnodevi_hero_bg.png" alt="" fill priority className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-stone-950 via-stone-950/65 to-transparent" />
-        <p className="text-xs font-bold uppercase tracking-[.22em] text-gold-300">Katra &nbsp; / &nbsp; Latest confirmed update: {date}</p>
+        <p className="text-xs font-bold uppercase tracking-[.22em] text-gold-300">Katra &nbsp; / &nbsp; Today: {today}</p>
         <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-5xl">{heading}</h1>
       </header>
       <section className="relative mx-3 -mt-14 rounded-2xl border border-gold-200 bg-white p-6 shadow-xl shadow-stone-900/5 sm:mx-10 sm:p-9">
         <h2 className={`flex items-center gap-3 text-2xl font-bold sm:text-3xl ${closed ? "text-crimson-800" : "text-emerald-800"}`}>
           <span className={`size-3 shrink-0 rounded-full ring-4 ${closed ? "bg-crimson-700 ring-crimson-100" : "bg-emerald-600 ring-emerald-100"}`} />{headline}
         </h2>
-        <p className="mt-2 text-stone-700">{message}</p>
+        <p className="mt-2 text-stone-700">Latest reported status (not a live confirmation). {message}</p>
         <div className="mt-4 rounded-xl border border-gold-200 bg-cream-50 p-4 text-sm leading-relaxed text-stone-700">
           <p>
-            <strong>Last confirmed Yatra update:</strong>{" "}
+            <strong>Source report:</strong>{" "}
             <time dateTime={report.dateTime}>{report.label}</time>. {report.summary}
           </p>
           <p className="mt-2">
@@ -58,7 +58,7 @@ export default async function YatraStatus() {
       <section aria-labelledby="yatra-update" className="mx-3 mt-8 rounded-2xl border border-gold-200 bg-white p-6 sm:mx-10 sm:p-9">
         <h2 id="yatra-update" className="text-xl font-bold text-stone-900 sm:text-2xl">Vaishno Devi Yatra Current Status and Latest Update</h2>
         <p className="mt-3 leading-relaxed text-stone-700">
-          Wondering whether the Vaishno Devi Yatra is open or closed today? Check the dated status above before travelling from Katra to Bhawan. The Shrine Board and local authorities decide when pilgrims may use the trek route, even if the weather forecast improves.
+          Wondering whether the Vaishno Devi Yatra is open or closed today? The date above is today’s date in Katra, not a fresh confirmation. Check the latest official advisory before travelling from Katra to Bhawan. The Shrine Board and local authorities decide when pilgrims may use the trek route, even if the weather forecast improves.
         </p>
         <div className="mt-5 border-t border-gold-200 pt-5">
           <h3 className="text-lg font-bold text-stone-900">Has the Vaishno Devi Yatra resumed?</h3>

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import NoticeBox from "./NoticeBox";
+import { yatraDisplayDate } from "@/lib/yatra-display-date.mjs";
 
 export async function getYatraStatus() {
   await connection();
   // Keep the last confirmed status until a newer authoritative update is available.
   return {
     closed: false,
-    date: "28 December 2026",
+    today: yatraDisplayDate(),
     headline: "Yatra open",
     message: "The Vaishno Devi Yatra has resumed from Katra to Bhawan. Follow the latest Shrine Board advisories before starting your trek.",
     report: {
@@ -23,8 +24,8 @@ export default async function YatraNotice() {
   const status = await getYatraStatus();
   return (
     <Link href="/travel/yatra-status" className="block rounded-2xl bg-white hover:shadow-md">
-      <NoticeBox type={status.closed ? "warning" : "success"} title={status.headline + " · Last confirmed " + status.date}>
-        {status.message} <strong>View Yatra status →</strong>
+      <NoticeBox type={status.closed ? "warning" : "success"} title={status.headline + " · Today: " + status.today}>
+        Latest reported status (not a live confirmation). {status.message} <strong>View Yatra status →</strong>
       </NoticeBox>
     </Link>
   );
