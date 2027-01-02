@@ -24,6 +24,7 @@ function Navigation({ pathname, scrolled }) {
   const [guidesDropdownOpen, setGuidesDropdownOpen] = useState(false);
   const [bookingDropdownOpen, setBookingDropdownOpen] = useState(false);
   const [travelDropdownOpen, setTravelDropdownOpen] = useState(false);
+  const [localBookingDropdownOpen, setLocalBookingDropdownOpen] = useState(false);
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -59,6 +60,8 @@ function Navigation({ pathname, scrolled }) {
     { name: "Book Local Taxi", href: "/travel/local-taxi" },
     { name: "Book Local Hotel", href: "/travel/hotels" },
   ];
+
+  const isLocalBookingPage = localBookingLinks.some((link) => link.href === pathname);
 
   const bookingLinks = [
     { name: "Battery Car Booking", href: "/services/battery-car" },
@@ -142,10 +145,10 @@ function Navigation({ pathname, scrolled }) {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-0.5 whitespace-nowrap">
             <Link
               href="/"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all ${
                 pathname === "/"
                   ? "text-saffron-600 bg-saffron-50/50"
                   : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
@@ -156,7 +159,7 @@ function Navigation({ pathname, scrolled }) {
 
             <Link
               href="/about"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all ${
                 pathname === "/about"
                   ? "text-saffron-600 bg-saffron-50/50"
                   : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
@@ -172,7 +175,7 @@ function Navigation({ pathname, scrolled }) {
               onMouseLeave={() => setGuidesDropdownOpen(false)}
             >
               <button
-                className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1 ${
+                className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1 ${
                   pathname.startsWith("/services") && pathname !== "/services"
                     ? "text-saffron-600 bg-saffron-50/50"
                     : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
@@ -229,7 +232,7 @@ function Navigation({ pathname, scrolled }) {
               onMouseLeave={() => setBookingDropdownOpen(false)}
             >
               <button
-                className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1 ${
+                className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1 ${
                   pathname.startsWith("/services/battery-car") || pathname.startsWith("/services/ropeway") || pathname.startsWith("/services/helicopter")
                     ? "text-saffron-600 bg-saffron-50/50"
                     : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
@@ -286,8 +289,8 @@ function Navigation({ pathname, scrolled }) {
               onMouseLeave={() => setTravelDropdownOpen(false)}
             >
               <button
-                className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1 ${
-                  pathname.startsWith("/travel")
+                className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1 ${
+                  pathname.startsWith("/travel") && !isLocalBookingPage
                     ? "text-saffron-600 bg-saffron-50/50"
                     : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
                 }`}
@@ -333,14 +336,47 @@ function Navigation({ pathname, scrolled }) {
                     {link.name}
                   </Link>
                 ))}
-                <p className="mt-2 border-t border-stone-100 px-4 pt-2 text-[10px] font-bold uppercase tracking-wide text-emerald-800">Local Booking Services</p>
-                {localBookingLinks.map((link) => <Link key={link.href} href={link.href} className={`block px-4 py-2 text-xs font-semibold ${pathname === link.href ? "bg-emerald-50 text-emerald-800" : "text-stone-700 hover:bg-emerald-50"}`}>{link.name}</Link>)}
+              </div>
+            </div>
+
+            {/* Local Booking Dropdown Menu */}
+            <div
+              className="relative"
+              onMouseEnter={() => setLocalBookingDropdownOpen(true)}
+              onMouseLeave={() => setLocalBookingDropdownOpen(false)}
+              onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setLocalBookingDropdownOpen(false); }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setLocalBookingDropdownOpen(false);
+                  event.currentTarget.querySelector("button")?.focus();
+                }
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setLocalBookingDropdownOpen(true)}
+                aria-expanded={localBookingDropdownOpen}
+                aria-controls="desktop-local-booking-links"
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-emerald-700 ${isLocalBookingPage ? "bg-emerald-100" : "bg-emerald-50"}`}
+              >
+                Local Booking
+                <svg aria-hidden="true" className={`h-4 w-4 transition-transform ${localBookingDropdownOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div id="desktop-local-booking-links" inert={!localBookingDropdownOpen} className={`absolute left-0 z-50 w-52 rounded-xl border border-stone-200 bg-white py-2 shadow-xl transition-all ${localBookingDropdownOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`}>
+                <p className="px-4 pb-2 text-[10px] font-bold uppercase tracking-wide text-emerald-800">Private local services</p>
+                {localBookingLinks.map((link) => (
+                  <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={() => setLocalBookingDropdownOpen(false)} className={`block px-4 py-2.5 text-sm font-semibold hover:bg-emerald-50 ${pathname === link.href ? "bg-emerald-50 text-emerald-800" : "text-stone-700"}`}>
+                    {link.name}
+                  </Link>
+                ))}
               </div>
             </div>
 
             <Link
               href="/faq"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all ${
                 pathname === "/faq"
                   ? "text-saffron-600 bg-saffron-50/50"
                   : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
@@ -351,7 +387,7 @@ function Navigation({ pathname, scrolled }) {
 
             <Link
               href="/contact"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`px-2 py-2 rounded-lg text-sm font-semibold transition-all ${
                 pathname === "/contact"
                   ? "text-saffron-600 bg-saffron-50/50"
                   : "text-stone-700 hover:text-saffron-600 hover:bg-stone-50"
@@ -362,7 +398,7 @@ function Navigation({ pathname, scrolled }) {
           </div>
 
           {/* Quick Action Book Button */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex shrink-0 items-center">
             <a
               href="https://www.maavaishnodevi.org/"
               target="_blank"
@@ -374,7 +410,7 @@ function Navigation({ pathname, scrolled }) {
           </div>
 
           {/* Mobile Menu Toggle Button */}
-          <div className="lg:hidden flex items-center">
+          <div className="xl:hidden flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-stone-700 p-2 rounded-lg hover:bg-stone-100 focus:outline-none transition-colors"
@@ -412,7 +448,7 @@ function Navigation({ pathname, scrolled }) {
 
       {/* Mobile Drawer Navigation */}
       <div
-        className={`lg:hidden fixed inset-0 z-60 bg-stone-900/40 backdrop-blur-xs transition-opacity duration-300 ${
+        className={`xl:hidden fixed inset-0 z-60 bg-stone-900/40 backdrop-blur-xs transition-opacity duration-300 ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileMenuOpen(false)}
@@ -588,8 +624,23 @@ function Navigation({ pathname, scrolled }) {
                     {link.name}
                   </Link>
                 ))}
-                <p className="mt-3 border-t border-stone-100 px-3 pt-2 text-xs font-bold uppercase tracking-wide text-emerald-800">Local Booking Services</p>
-                {localBookingLinks.map((link) => <Link key={link.href} href={link.href} className={`block rounded-md px-3 py-2 text-sm font-semibold ${pathname === link.href ? "bg-emerald-50 text-emerald-800" : "text-stone-700 hover:bg-stone-50"}`}>{link.name}</Link>)}
+              </div>
+            </div>
+
+            {/* Local Booking Mobile Accordion */}
+            <div className="border-t border-stone-50 pt-2">
+              <button type="button" onClick={() => setLocalBookingDropdownOpen(!localBookingDropdownOpen)} aria-expanded={localBookingDropdownOpen} aria-controls="mobile-local-booking-links" className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-base font-bold text-emerald-800 hover:bg-emerald-100 ${isLocalBookingPage ? "bg-emerald-100" : "bg-emerald-50"}`}>
+                <span>Local Booking</span>
+                <svg aria-hidden="true" className={`h-4 w-4 transition-transform ${localBookingDropdownOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div id="mobile-local-booking-links" hidden={!localBookingDropdownOpen} className="mt-1 border-l border-emerald-200 py-1 pl-4">
+                {localBookingLinks.map((link) => (
+                  <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={() => { setMobileMenuOpen(false); setLocalBookingDropdownOpen(false); }} className={`block min-h-11 rounded-md px-3 py-2 text-sm font-semibold ${pathname === link.href ? "bg-emerald-50 text-emerald-800" : "text-stone-700 hover:bg-stone-50"}`}>
+                    {link.name}
+                  </Link>
+                ))}
               </div>
             </div>
 
