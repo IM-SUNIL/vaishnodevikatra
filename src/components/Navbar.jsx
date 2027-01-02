@@ -55,7 +55,7 @@ function Navigation({ pathname, scrolled }) {
   ];
 
   const localBookingLinks = [
-    { name: "Book Local Guide", href: "/travel/local-guide" },
+    { name: "Book Travel Guide", href: "/travel/local-guide" },
     { name: "Book Local Taxi", href: "/travel/local-taxi" },
     { name: "Book Local Hotel", href: "/travel/hotels" },
   ];

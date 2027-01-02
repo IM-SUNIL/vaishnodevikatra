@@ -4,7 +4,7 @@ export const localServices = {
   guide: {
     path: "/travel/local-guide",
     name: "Local travel guide in Katra",
-    booking: "Book Local Guide",
+    booking: "Book Travel Guide",
     heading: "Need a local travel guide?",
     intro: "Planning your Vaishno Devi journey? Enquire with a local contact about guide availability, itinerary help and exploring Katra.",
     button: "WhatsApp for a guide",

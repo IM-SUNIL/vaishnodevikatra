@@ -23,6 +23,6 @@ export default function LocalTaxiPage() {
       "Confirm the driver’s identity, appropriate licence, commercial vehicle permit and insurance, meeting point and backup arrangements.",
       "Receive the total fare, payment and cancellation terms in writing before confirming a booking. Taxi access is subject to local road and Shrine Board restrictions; this service does not cover the pilgrimage trek itself.",
     ]}
-    related={[["Book local guide", "/travel/local-guide"], ["Book local hotel", "/travel/hotels"], ["How to reach Katra", "/travel/how-to-reach"]]}
+    related={[["Book travel guide", "/travel/local-guide"], ["Book local hotel", "/travel/hotels"], ["How to reach Katra", "/travel/how-to-reach"]]}
   />;
 }
