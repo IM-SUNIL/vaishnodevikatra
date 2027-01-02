@@ -233,10 +233,10 @@ export default function Home() {
           {/* Call to Actions */}
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-2 md:gap-4 md:pt-4">
             <a
-              href="#guides"
+              href="#local-booking-services"
               className="inline-flex min-h-11 items-center justify-center px-4 py-2.5 md:px-8 md:py-3.5 bg-amber-300 max-md:hover:bg-amber-200 md:bg-[linear-gradient(135deg,var(--color-saffron-700),var(--color-crimson-700))] md:hover:bg-[linear-gradient(135deg,var(--color-saffron-800),var(--color-gold-700))] text-stone-950 md:text-white text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Explore Yatra Guides
+              Explore Local Booking Services
             </a>
             <a
               href="https://www.maavaishnodevi.org/"
@@ -308,7 +308,7 @@ export default function Home() {
       </section>
 
       {/* Optional private travel assistance, separate from official services */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 md:pb-10 lg:px-8" aria-labelledby="local-help-heading">
+      <section id="local-booking-services" className="mx-auto w-full max-w-7xl scroll-mt-6 px-4 pb-6 sm:px-6 md:pb-10 lg:px-8" aria-labelledby="local-help-heading">
         <h2 id="local-help-heading" className="mb-3 text-xl font-bold text-stone-950 font-display">Local Booking Services in Katra</h2>
         <div className="grid gap-3 md:grid-cols-3">
           <LocalEnquiry service="guide" />
