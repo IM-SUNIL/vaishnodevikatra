@@ -23,9 +23,9 @@ export default function LocalEnquiry({ service }) {
   return (
     <article className="flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-emerald-200 bg-white p-4 shadow-xs sm:p-6">
       <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Private local assistance · WhatsApp only</p>
-      <h3 className="text-lg font-bold text-stone-950 font-display">{item.heading}</h3>
+      <h3 className="text-lg font-bold text-stone-950 font-display">{item.heading}{item.fee ? ` · ₹${item.fee}` : ""}</h3>
       <p className="flex-1 text-sm leading-relaxed text-stone-600">{item.intro}</p>
-      <p className="text-xs leading-relaxed text-stone-500">Private enquiry, separate from Shrine Board bookings. Confirm availability and charges before booking.</p>
+      <p className="text-xs leading-relaxed text-stone-500">Confirm availability and charges before booking.</p>
       <div className="flex flex-wrap items-center gap-3">
         <Link href={item.path} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">{item.booking} →</Link>
       </div>

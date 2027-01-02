@@ -315,6 +315,14 @@ export default function Home() {
           <LocalEnquiry service="taxi" />
           <LocalEnquiry service="hotel" />
         </div>
+        <article className="mt-3 flex flex-col justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center sm:p-5">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide text-amber-800">Personal travel planning · ₹100</p>
+            <h3 className="mt-1 text-lg font-bold text-stone-950">Don&apos;t know where to start?</h3>
+            <p className="mt-1 text-sm leading-relaxed text-stone-700">Consult a local in Katra about travel tickets, hotels, Yatra registration and a personalised itinerary before you book.</p>
+          </div>
+          <Link href="/travel/consultation" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Consult a Local · ₹100 →</Link>
+        </article>
       </section>
 
       {/* 3.5 Langar, Donations, Prasad Cards & About Shrine Section */}

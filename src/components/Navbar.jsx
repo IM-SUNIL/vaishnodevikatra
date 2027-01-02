@@ -59,6 +59,7 @@ function Navigation({ pathname, scrolled }) {
     { name: "Book Travel Guide", href: "/travel/local-guide" },
     { name: "Book Local Taxi", href: "/travel/local-taxi" },
     { name: "Book Local Hotel", href: "/travel/hotels" },
+    { name: "Travel Consultation", href: "/travel/consultation" },
   ];
 
   const isLocalBookingPage = localBookingLinks.some((link) => link.href === pathname);

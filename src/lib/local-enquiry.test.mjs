@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { localServices, localWhatsAppUrl } from "./local-enquiry.mjs";
+import { localServices, localWhatsAppUrl, otherLocalServices } from "./local-enquiry.mjs";
 
 test("local enquiries go only to the supplied WhatsApp number with distinct editable messages", () => {
   for (const service of ["guide", "hotel"]) {
@@ -33,4 +33,25 @@ test("booking CTA labels distinguish travel guide, local taxi and hotel", () => 
   assert.equal(localServices.guide.booking, "Book Travel Guide");
   assert.equal(localServices.taxi.booking, "Book Local Taxi");
   assert.equal(localServices.hotel.booking, "Book Local Hotel");
+});
+
+test("consultation advertises the agreed ₹100 fee and sends only its entered planning details to the local contact", () => {
+  assert.equal(localServices.consultation.fee, 100);
+  const url = new URL(localWhatsAppUrl("consultation", {origin:"Delhi", help:"Complete Yatra planning", dates:"", questions:"Train and hotel options"}));
+  assert.equal(url.pathname, "/919797698088");
+  const text = url.searchParams.get("text");
+  assert.match(text, /₹100 local travel planning consultation/);
+  assert.match(text, /Travelling from: Delhi/);
+  assert.match(text, /Questions or preferences: Train and hotel options/);
+  assert.doesNotMatch(text, /Tentative travel dates:/);
+});
+
+
+test("every local service page offers the other three booking services", () => {
+  for (const service of ["guide", "taxi", "hotel", "consultation"]) {
+    const other = otherLocalServices(service);
+    assert.equal(other.length, 3);
+    assert.ok(!other.includes(service));
+    assert.deepEqual(new Set([...other, service]), new Set(Object.keys(localServices)));
+  }
 });

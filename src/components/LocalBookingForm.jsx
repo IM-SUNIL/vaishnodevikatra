@@ -40,7 +40,7 @@ export default function LocalBookingForm({ service }) {
       </div>
       {error && <p role="alert" className="mt-3 text-sm font-semibold text-crimson-700">{error}</p>}
       <button type="submit" className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-3 font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Continue to WhatsApp →</button>
-      <p className="mt-2 text-xs leading-relaxed text-stone-600">No payment or account required. Your details stay on this page until you choose to open WhatsApp; review the message there before sending.</p>
+      <p className="mt-2 text-xs leading-relaxed text-stone-600">No payment or account is required to send an enquiry. Your details stay on this page until you choose to open WhatsApp; review the message there before sending.</p>
     </form>
   );
 }

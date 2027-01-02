@@ -28,6 +28,16 @@ export const localServices = {
     button: "WhatsApp for a hotel",
     message: "Hi! I found you through Vaishno Devi Katra Guide. I would like to enquire about a private hotel in Katra.\nCheck-in:\nCheck-out:\nGuests and rooms:\nBudget per night:\nPreferred area:",
   },
+  consultation: {
+    path: "/travel/consultation",
+    name: "Vaishno Devi travel consultation",
+    booking: "Book Consultation",
+    heading: "Don't know where to start?",
+    intro: "Talk to a local in Katra about how to plan your Vaishno Devi journey, from travel and stays to your itinerary.",
+    button: "WhatsApp for consultation",
+    fee: 100,
+    message: "Hi! I found you through Vaishno Devi Katra Guide. I would like to enquire about the ₹100 local travel planning consultation.\nTravelling from:\nTentative dates:\nQuestions:",
+  },
 };
 
 const travelDate = { name: "date", label: "Travel date", type: "date", required: true };
@@ -55,7 +65,18 @@ export const localEnquiryFields = {
     { name: "rooms", label: "Rooms needed", type: "number", min: 1, max: 50, required: true },
     { name: "area", label: "Preferred area", placeholder: "Railway station, bus stand, yatra route…" },
     { name: "budget", label: "Budget per night (₹)", placeholder: "Optional" }, special],
+  consultation: [
+    { name: "origin", label: "Travelling from", required: true, placeholder: "City or state" },
+    { name: "dates", label: "Tentative travel dates", placeholder: "Not decided yet? Leave blank." },
+    { name: "travellers", label: "Number of travellers", type: "number", min: 1, max: 100 },
+    { name: "help", label: "What do you need help with?", required: true, options: ["Complete Yatra planning", "Train / bus / flight options", "Hotel and transport planning", "Yatra registration and trek planning", "Other questions"] },
+    { name: "language", label: "Preferred language", options: ["Hindi", "English"] },
+    { name: "questions", label: "Questions or preferences", placeholder: "Share anything you want to discuss", multiline: true }],
 };
+
+export function otherLocalServices(service) {
+  return Object.keys(localServices).filter((key) => key !== service);
+}
 
 export function localWhatsAppUrl(service, values) {
   if (!Object.hasOwn(localServices, service)) throw new Error("Unknown local enquiry");

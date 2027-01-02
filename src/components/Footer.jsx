@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { shrineContacts } from "@/lib/shrine-contact.mjs";
+import { localServices } from "@/lib/local-enquiry.mjs";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="bg-stone-900 text-stone-300 border-t-4 border-saffron-600 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-6 mb-12">
           {/* Column 1: Info & Disclaimer */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
@@ -24,10 +25,10 @@ export default function Footer() {
             </p>
             <div className="p-4 rounded-xl bg-stone-950 border border-stone-850/50">
               <span className="block text-[10px] font-extrabold text-saffron-500 uppercase tracking-widest mb-1.5">
-                Important Disclaimer
+                About this guide
               </span>
               <p className="text-[10px] text-stone-450 leading-relaxed">
-                This is a private, non-commercial guide. **We do NOT provide bookings.** All links redirect to the official Shri Mata Vaishno Devi Shrine Board portal (`maavaishnodevi.org`) for direct reservations.
+                This is an independent pilgrim guide with optional local travel assistance. Shrine Board services are booked separately through the official portal. Local guide, taxi, hotel and consultation enquiries are arranged with local service providers.
               </p>
             </div>
           </div>
@@ -110,7 +111,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Official Contact References */}
+          {/* Local booking links */}
+          <div>
+            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-5 border-l-2 border-saffron-500 pl-3 font-display">Local Booking</h4>
+            <ul className="space-y-2.5 text-xs font-semibold">
+              {Object.values(localServices).map((service) => (
+                <li key={service.path}>
+                  <Link href={service.path} className="hover:text-saffron-400 transition-colors flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-saffron-500"></span>
+                    {service.fee ? `Travel Consultation · ₹${service.fee}` : service.booking}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Official Contact References */}
           <div className="space-y-4">
             <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-5 border-l-2 border-saffron-500 pl-3 font-display">
               Official Helpline Details
@@ -137,7 +153,7 @@ export default function Footer() {
                 <span className="text-saffron-500">✉️</span>
                 <span>
                   <strong>Board Enquiry &amp; Reservation Email:</strong><br />
-                  <a href={shrineContacts.enquiriesEmail.href} className="hover:text-saffron-400 transition-colors underline">
+                  <a href={shrineContacts.enquiriesEmail.href} className="break-all hover:text-saffron-400 transition-colors underline">
                     {shrineContacts.enquiriesEmail.value}
                   </a>
                 </span>
