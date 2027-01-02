@@ -1,31 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { localServices } from "@/lib/local-enquiry.mjs";
-import { claimBookingPrompt, shouldShowBookingPrompt } from "@/lib/booking-prompt.mjs";
 
-let shownInMemory = false;
-
-function BookingPrompt({ pathname }) {
+// Mounted once by the root layout for each full document load.
+// Closing it is local React state, preserved during client-side navigation.
+export default function LocalBookingPopup() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const alreadyShown = shownInMemory;
-      let firstVisit = null;
-      if (!alreadyShown) {
-        for (const name of ["localStorage", "sessionStorage"]) {
-          try { firstVisit = claimBookingPrompt(window[name]); } catch { /* Storage may be blocked. */ }
-          if (firstVisit !== null) break;
-        }
-        shownInMemory = true;
-      }
-      if (shouldShowBookingPrompt(pathname, alreadyShown, firstVisit)) setOpen(true);
-    }, 300);
+    const timer = window.setTimeout(() => setOpen(true), 300);
     return () => window.clearTimeout(timer);
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -53,9 +40,4 @@ function BookingPrompt({ pathname }) {
       <button type="button" onClick={() => setOpen(false)} className="mt-2 min-h-11 w-full rounded-lg border border-stone-300 text-sm font-semibold text-stone-700 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-emerald-700">Close</button>
     </aside>
   );
-}
-
-export default function LocalBookingPopup() {
-  const pathname = usePathname();
-  return <BookingPrompt key={pathname} pathname={pathname} />;
 }

@@ -1,31 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BOOKING_PROMPT_KEY, claimBookingPrompt, shouldShowBookingPrompt } from "./booking-prompt.mjs";
+import { readFileSync } from "node:fs";
 
-test("the popup is claimed once per storage, including later page loads", () => {
-  const values = new Map();
-  const storage = { getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value) };
-  assert.equal(claimBookingPrompt(storage), true);
-  assert.equal(values.get(BOOKING_PROMPT_KEY), "1");
-  assert.equal(claimBookingPrompt(storage), false);
-  assert.equal(claimBookingPrompt(storage), false);
-  values.clear();
-  assert.equal(claimBookingPrompt(storage), true);
+const layout = readFileSync(new URL("../app/layout.js", import.meta.url), "utf8");
+const popup = readFileSync(new URL("../components/LocalBookingPopup.jsx", import.meta.url), "utf8");
+
+test("popup belongs to the shared root layout, starts on each document load and has no cross-load suppression", () => {
+  assert.equal((layout.match(/<LocalBookingPopup\s*\/>/g) ?? []).length, 1);
+  assert.match(popup, /window\.setTimeout\(\(\) => setOpen\(true\), 300\)/);
+  assert.match(popup, /clearTimeout\(timer\);\s*\}, \[\]\)/);
+  assert.doesNotMatch(popup, /localStorage|sessionStorage|usePathname|shownInMemory|key=\{pathname\}/);
 });
 
-test("the popup handles restricted local storage without throwing", () => {
-  assert.equal(claimBookingPrompt(undefined), null);
-  assert.equal(claimBookingPrompt({ getItem() { throw new Error("blocked"); } }), null);
-  assert.equal(claimBookingPrompt({ getItem() { return null; }, setItem() { throw new Error("blocked"); } }), null);
-});
-
-
-test("home shows on every entry and reload, other routes remain first-visit only", () => {
-  assert.equal(shouldShowBookingPrompt("/", false, true), true);
-  assert.equal(shouldShowBookingPrompt("/", true, null), true);
-  assert.equal(shouldShowBookingPrompt("/", false, false), true);
-  assert.equal(shouldShowBookingPrompt("/travel/weather", false, true), true);
-  assert.equal(shouldShowBookingPrompt("/travel/local-taxi", true, null), false);
-  assert.equal(shouldShowBookingPrompt("/travel/local-guide", false, false), false);
-  assert.equal(shouldShowBookingPrompt("/travel/weather", false, null), true);
+test("dismissal remains component-local state and the popup offers accessible close actions", () => {
+  assert.match(popup, /const \[open, setOpen\] = useState\(false\)/);
+  assert.match(popup, /if \(!open\) return null/);
+  assert.match(popup, /aria-label="Dismiss local booking popup" onClick=\{\(\) => setOpen\(false\)\}/);
+  assert.match(popup, /event\.key === "Escape"\) setOpen\(false\)/);
 });
