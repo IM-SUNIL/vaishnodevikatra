@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { localServices } from "@/lib/local-enquiry.mjs";
 import { WhatsAppEnquiryButton } from "@/components/LocalEnquiry";
+import LocalBookingForm from "@/components/LocalBookingForm";
 
 export default function LocalServicePage({ service, title, subtitle, details, checks, related }) {
   const item = localServices[service];
@@ -9,14 +10,19 @@ export default function LocalServicePage({ service, title, subtitle, details, ch
       <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 md:py-10">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-stone-600">
           <Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span>
-          <span>Travel Info</span><span aria-hidden="true">/</span><span aria-current="page" className="font-semibold text-stone-900">{item.name}</span>
+          <span>Local Booking Services</span><span aria-hidden="true">/</span><span aria-current="page" className="font-semibold text-stone-900">{item.name}</span>
         </nav>
         <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-8">
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Private local assistance · Katra</p>
           <h1 className="mt-2 text-2xl font-extrabold leading-tight text-stone-950 font-display md:text-4xl">{title}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-600 md:text-base">{subtitle}</p>
-          <div className="mt-5"><WhatsAppEnquiryButton service={service} /></div>
-          <p className="mt-3 text-xs leading-relaxed text-stone-600">WhatsApp enquiries only. A message is not a confirmed booking; agree on the price and details with the local provider.</p>
+          <p className="mt-3 text-xs leading-relaxed text-stone-600">Private booking enquiry, not instant confirmation. Confirm availability and total charges with the local provider.</p>
+          <div className="mt-5 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5">
+            <h2 className="text-lg font-bold text-stone-950">{item.booking}</h2>
+            <p className="mt-1 text-sm text-stone-600">Fill in your trip details to request a quote. Fields marked * are required.</p>
+            <LocalBookingForm service={service} />
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-3 text-xs text-stone-600"><span>Prefer a simple message?</span><WhatsAppEnquiryButton service={service} /></div>
+          </div>
         </section>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">

@@ -21,6 +21,6 @@ export default function KatraHotelsPage() {
       "Request the hotel name, address, room photos, total price including taxes and current availability.",
       "Confirm cancellation rules and obtain the hotel’s written booking confirmation before travelling. Verify payment details independently.",
     ]}
-    related={[["Shrine Board room booking guide", "/services/room-booking"], ["Local travel guide", "/travel/local-guide"], ["How to reach Katra", "/travel/how-to-reach"]]}
+    related={[["Shrine Board room booking guide", "/services/room-booking"], ["Local travel guide", "/travel/local-guide"], ["Book local taxi", "/travel/local-taxi"], ["How to reach Katra", "/travel/how-to-reach"]]}
   />;
 }

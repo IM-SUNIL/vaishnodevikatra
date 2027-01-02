@@ -2,6 +2,7 @@ import { Outfit, Cinzel } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LocalBookingPopup from "@/components/LocalBookingPopup";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -143,6 +144,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <LocalBookingPopup />
       </body>
     </html>
   );

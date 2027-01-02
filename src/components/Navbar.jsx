@@ -52,8 +52,12 @@ function Navigation({ pathname, scrolled }) {
     { name: "Yatra Status", href: "/travel/yatra-status" },
     { name: "Weather Guide", href: "/travel/weather" },
     { name: "Packing Guide", href: "/travel/packing-guide" },
-    { name: "Local Travel Guide", href: "/travel/local-guide" },
-    { name: "Private Hotels in Katra", href: "/travel/hotels" },
+  ];
+
+  const localBookingLinks = [
+    { name: "Book Local Guide", href: "/travel/local-guide" },
+    { name: "Book Local Taxi", href: "/travel/local-taxi" },
+    { name: "Book Local Hotel", href: "/travel/hotels" },
   ];
 
   const bookingLinks = [
@@ -329,6 +333,8 @@ function Navigation({ pathname, scrolled }) {
                     {link.name}
                   </Link>
                 ))}
+                <p className="mt-2 border-t border-stone-100 px-4 pt-2 text-[10px] font-bold uppercase tracking-wide text-emerald-800">Local Booking Services</p>
+                {localBookingLinks.map((link) => <Link key={link.href} href={link.href} className={`block px-4 py-2 text-xs font-semibold ${pathname === link.href ? "bg-emerald-50 text-emerald-800" : "text-stone-700 hover:bg-emerald-50"}`}>{link.name}</Link>)}
               </div>
             </div>
 
@@ -582,6 +588,8 @@ function Navigation({ pathname, scrolled }) {
                     {link.name}
                   </Link>
                 ))}
+                <p className="mt-3 border-t border-stone-100 px-3 pt-2 text-xs font-bold uppercase tracking-wide text-emerald-800">Local Booking Services</p>
+                {localBookingLinks.map((link) => <Link key={link.href} href={link.href} className={`block rounded-md px-3 py-2 text-sm font-semibold ${pathname === link.href ? "bg-emerald-50 text-emerald-800" : "text-stone-700 hover:bg-stone-50"}`}>{link.name}</Link>)}
               </div>
             </div>
 

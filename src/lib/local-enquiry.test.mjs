@@ -14,3 +14,17 @@ test("local enquiries go only to the supplied WhatsApp number with distinct edit
   assert.match(localServices.hotel.message, /Check-in/);
   assert.throws(() => localWhatsAppUrl("official"));
 });
+
+test("taxi, guide, and hotel forms populate the same WhatsApp contact without including empty or unknown fields", () => {
+  const taxi = new URL(localWhatsAppUrl("taxi", {date:"2027-01-12", travellers:"4", pickup:"Katra station", dropoff:"Shiv Khori", trip:"Round trip", budget:"", secret:"excluded"}));
+  assert.equal(taxi.pathname, "/919797698088");
+  const msg = taxi.searchParams.get("text");
+  assert.match(msg, /local taxi/);
+  assert.match(msg, /Pickup location: Katra station/);
+  assert.match(msg, /Drop-off or destinations: Shiv Khori/);
+  assert.match(msg, /Number of travellers: 4/);
+  assert.doesNotMatch(msg, /secret|excluded|Approximate budget/);
+  assert.match(new URL(localWhatsAppUrl("guide", {help:"Full Yatra trek assistance", places:"A & B"})).searchParams.get("text"), /Places you wish to visit: A & B/);
+  assert.match(new URL(localWhatsAppUrl("hotel", {checkin:"2027-01-12", checkout:"2027-01-13"})).searchParams.get("text"), /Check-out date: 2027-01-13/);
+  for (const service of ["guide", "taxi", "hotel"]) assert.equal(new URL(localWhatsAppUrl(service)).pathname, "/919797698088");
+});

@@ -309,9 +309,10 @@ export default function Home() {
 
       {/* Optional private travel assistance, separate from official services */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 md:pb-10 lg:px-8" aria-labelledby="local-help-heading">
-        <h2 id="local-help-heading" className="mb-3 text-xl font-bold text-stone-950 font-display">Plan your stay &amp; journey in Katra</h2>
-        <div className="grid gap-3 md:grid-cols-2">
+        <h2 id="local-help-heading" className="mb-3 text-xl font-bold text-stone-950 font-display">Local Booking Services in Katra</h2>
+        <div className="grid gap-3 md:grid-cols-3">
           <LocalEnquiry service="guide" />
+          <LocalEnquiry service="taxi" />
           <LocalEnquiry service="hotel" />
         </div>
       </section>

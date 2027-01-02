@@ -251,7 +251,7 @@ export default function HowToReachPage() {
           </div>
         </div>
 
-        <LocalEnquiry service="guide" />
+        <div className="grid gap-3 md:grid-cols-2"><LocalEnquiry service="taxi" /><LocalEnquiry service="guide" /></div>
 
         {/* CTA */}
         <div className="text-center space-y-4 pt-4">

@@ -27,8 +27,7 @@ export default function LocalEnquiry({ service }) {
       <p className="flex-1 text-sm leading-relaxed text-stone-600">{item.intro}</p>
       <p className="text-xs leading-relaxed text-stone-500">Private enquiry, separate from Shrine Board bookings. Confirm availability and charges before booking.</p>
       <div className="flex flex-wrap items-center gap-3">
-        <WhatsAppEnquiryButton service={service} />
-        <Link href={item.path} className="inline-flex min-h-11 items-center text-sm font-bold text-emerald-800 underline underline-offset-4">View details →</Link>
+        <Link href={item.path} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">{item.booking} →</Link>
       </div>
     </article>
   );
